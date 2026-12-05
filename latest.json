@@ -1,0 +1,4194 @@
+{
+  "generatedAt": "2026-12-05T07:45:48.857Z",
+  "scanDay": "2026-12-05",
+  "selftest": false,
+  "health": {
+    "news": [
+      {
+        "name": "CoinDesk",
+        "ok": false,
+        "error": "HTTP 429"
+      },
+      {
+        "name": "Cointelegraph",
+        "ok": true,
+        "items": 30
+      },
+      {
+        "name": "Decrypt",
+        "ok": true,
+        "items": 37
+      },
+      {
+        "name": "The Block",
+        "ok": true,
+        "items": 20
+      },
+      {
+        "name": "Blockworks",
+        "ok": true,
+        "items": 50
+      },
+      {
+        "name": "CryptoSlate",
+        "ok": true,
+        "items": 10
+      }
+    ],
+    "coingecko": {
+      "ok": true,
+      "coins": 1000
+    },
+    "binance": {
+      "ok": true,
+      "pairs": 794
+    },
+    "btcRegime": {
+      "ok": true
+    },
+    "candles": {
+      "ok": true,
+      "failed": 0
+    },
+    "claude": {
+      "ok": false,
+      "note": "no API key — showing project descriptions"
+    }
+  },
+  "btcRegime": {
+    "state": "SHORT_OK",
+    "close": 60013.02,
+    "sma": 73889.42480000002
+  },
+  "gauge": {
+    "sample": 100,
+    "share30": 89,
+    "share200": 72,
+    "medianRs30": 15.374080163741155,
+    "score": 81,
+    "label": "ALT SEASON"
+  },
+  "narratives": [
+    {
+      "key": "bank-rails",
+      "name": "Bank rails / ISO 20022",
+      "members": [
+        {
+          "id": "quant-network",
+          "symbol": "QNT",
+          "rs7": 7.16820204232429,
+          "rs30": 1.7719539621169789
+        },
+        {
+          "id": "ripple",
+          "symbol": "XRP",
+          "rs7": 4.240135233548981,
+          "rs30": 1.6204146844601475
+        },
+        {
+          "id": "stellar",
+          "symbol": "XLM",
+          "rs7": 13.56627985477279,
+          "rs30": 13.81172273500666
+        },
+        {
+          "id": "hedera-hashgraph",
+          "symbol": "HBAR",
+          "rs7": 12.938884429536635,
+          "rs30": 11.057178793088962
+        },
+        {
+          "id": "algorand",
+          "symbol": "ALGO",
+          "rs7": 76.5302813644555,
+          "rs30": 88.18762960007587
+        },
+        {
+          "id": "xdce-crowd-sale",
+          "symbol": "XDC",
+          "rs7": 23.29549380976936,
+          "rs30": 31.335352664282357
+        },
+        {
+          "id": "iota",
+          "symbol": "IOTA",
+          "rs7": 2.435958090357704,
+          "rs30": 11.501061848421369
+        }
+      ],
+      "missing": [],
+      "rs7": 20.025033546395036,
+      "rs30": 22.755044898207476,
+      "rs200": 34.37076777239133,
+      "breadth30": 100,
+      "attention": 15,
+      "leader": {
+        "id": "algorand",
+        "symbol": "ALGO",
+        "rs7": 76.5302813644555
+      },
+      "stage": "ACCELERATING",
+      "heat": 91,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "perp-defi",
+      "name": "Perp DEX & DeFi",
+      "members": [
+        {
+          "id": "hyperliquid",
+          "symbol": "HYPE",
+          "rs7": 25.488653458714982,
+          "rs30": 27.832057982112303
+        },
+        {
+          "id": "dydx-chain",
+          "symbol": "DYDX",
+          "rs7": 4.039464381588265,
+          "rs30": -8.025498675149512
+        },
+        {
+          "id": "gmx",
+          "symbol": "GMX",
+          "rs7": 3.7324778464695285,
+          "rs30": 35.10558548371805
+        },
+        {
+          "id": "jupiter-exchange-solana",
+          "symbol": "JUP",
+          "rs7": 4.981554228972107,
+          "rs30": 31.98570127618614
+        },
+        {
+          "id": "aave",
+          "symbol": "AAVE",
+          "rs7": 10.484852673042067,
+          "rs30": 4.853550796073236
+        },
+        {
+          "id": "uniswap",
+          "symbol": "UNI",
+          "rs7": 8.653963714457348,
+          "rs30": -10.018767969570463
+        }
+      ],
+      "missing": [],
+      "rs7": 9.56349438387405,
+      "rs30": 13.622104815561626,
+      "rs200": 57.43835765709178,
+      "breadth30": 66.66666666666666,
+      "attention": 16,
+      "leader": {
+        "id": "hyperliquid",
+        "symbol": "HYPE",
+        "rs7": 25.488653458714982
+      },
+      "stage": "ACCELERATING",
+      "heat": 66,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "l1",
+      "name": "Layer-1 platforms",
+      "members": [
+        {
+          "id": "solana",
+          "symbol": "SOL",
+          "rs7": 7.555191129019412,
+          "rs30": 7.664452320590542
+        },
+        {
+          "id": "avalanche-2",
+          "symbol": "AVAX",
+          "rs7": 11.268399257916538,
+          "rs30": 11.761380206143524
+        },
+        {
+          "id": "sui",
+          "symbol": "SUI",
+          "rs7": 12.912305508747135,
+          "rs30": 9.5342716721742
+        },
+        {
+          "id": "aptos",
+          "symbol": "APT",
+          "rs7": 14.066760933239086,
+          "rs30": -8.515004535443538
+        },
+        {
+          "id": "cardano",
+          "symbol": "ADA",
+          "rs7": 10.838883897958219,
+          "rs30": 10.696669177411877
+        },
+        {
+          "id": "sei-network",
+          "symbol": "SEI",
+          "rs7": 0.5887230954874312,
+          "rs30": 7.790407044876746
+        },
+        {
+          "id": "the-open-network",
+          "symbol": "GRAM",
+          "rs7": -1.0276739723260264,
+          "rs30": 11.459375128593695
+        }
+      ],
+      "missing": [],
+      "rs7": 8.028941407148828,
+      "rs30": 7.198793002049578,
+      "rs200": -15.507334292281683,
+      "breadth30": 85.71428571428571,
+      "attention": 18,
+      "leader": {
+        "id": "aptos",
+        "symbol": "APT",
+        "rs7": 14.066760933239086
+      },
+      "stage": "ACCELERATING",
+      "heat": 64,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "memes",
+      "name": "Memes",
+      "members": [
+        {
+          "id": "dogecoin",
+          "symbol": "DOGE",
+          "rs7": 7.974473604473786,
+          "rs30": 8.013332593826439
+        },
+        {
+          "id": "shiba-inu",
+          "symbol": "SHIB",
+          "rs7": 9.802970460187455,
+          "rs30": 13.729959511997025
+        },
+        {
+          "id": "pepe",
+          "symbol": "PEPE",
+          "rs7": 7.270265098155959,
+          "rs30": 0.7462459588035042
+        },
+        {
+          "id": "bonk",
+          "symbol": "BONK",
+          "rs7": 10.701603772080448,
+          "rs30": 4.421475996142643
+        },
+        {
+          "id": "dogwifcoin",
+          "symbol": "WIF",
+          "rs7": 13.671665275703159,
+          "rs30": 23.915474360878175
+        },
+        {
+          "id": "floki",
+          "symbol": "FLOKI",
+          "rs7": 12.110020784716081,
+          "rs30": 7.198920797021469
+        }
+      ],
+      "missing": [],
+      "rs7": 10.255166499219483,
+      "rs30": 9.670901536444875,
+      "rs200": -12.235018795501851,
+      "breadth30": 100,
+      "attention": 1,
+      "leader": {
+        "id": "dogwifcoin",
+        "symbol": "WIF",
+        "rs7": 13.671665275703159
+      },
+      "stage": "ACCELERATING",
+      "heat": 63,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "ai",
+      "name": "AI & agents",
+      "members": [
+        {
+          "id": "bittensor",
+          "symbol": "TAO",
+          "rs7": 5.462101116846263,
+          "rs30": 12.362706666833656
+        },
+        {
+          "id": "render-token",
+          "symbol": "RENDER",
+          "rs7": 2.991191745650368,
+          "rs30": 19.03419205590673
+        },
+        {
+          "id": "virtual-protocol",
+          "symbol": "VIRTUAL",
+          "rs7": -1.3180486819513004,
+          "rs30": -19.495429668420616
+        },
+        {
+          "id": "near",
+          "symbol": "NEAR",
+          "rs7": 24.011397041234538,
+          "rs30": 25.529269265794884
+        }
+      ],
+      "missing": [
+        "artificial-superintelligence-alliance"
+      ],
+      "rs7": 7.7866603054449675,
+      "rs30": 9.357684580028664,
+      "rs200": 39.99573827898356,
+      "breadth30": 75,
+      "attention": 11,
+      "leader": {
+        "id": "near",
+        "symbol": "NEAR",
+        "rs7": 24.011397041234538
+      },
+      "stage": "ACCELERATING",
+      "heat": 50,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "privacy",
+      "name": "Privacy coins",
+      "members": [
+        {
+          "id": "monero",
+          "symbol": "XMR",
+          "rs7": -14.85176935875695,
+          "rs30": -24.75296592960491
+        },
+        {
+          "id": "zcash",
+          "symbol": "ZEC",
+          "rs7": 49.95428425624206,
+          "rs30": 13.646228246420433
+        },
+        {
+          "id": "dash",
+          "symbol": "DASH",
+          "rs7": 7.602900291836567,
+          "rs30": 4.9218955470353265
+        }
+      ],
+      "missing": [],
+      "rs7": 14.23513839644056,
+      "rs30": -2.0616140453830494,
+      "rs200": 61.076395485428286,
+      "breadth30": 66.66666666666666,
+      "attention": 8,
+      "leader": {
+        "id": "zcash",
+        "symbol": "ZEC",
+        "rs7": 49.95428425624206
+      },
+      "stage": "EMERGING",
+      "heat": 41,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "rwa",
+      "name": "Real-world assets",
+      "members": [
+        {
+          "id": "ondo-finance",
+          "symbol": "ONDO",
+          "rs7": 4.931718752491787,
+          "rs30": -1.9057808566710355
+        },
+        {
+          "id": "chainlink",
+          "symbol": "LINK",
+          "rs7": 9.127865872134144,
+          "rs30": 16.957191495909175
+        },
+        {
+          "id": "polymesh",
+          "symbol": "POLYX",
+          "rs7": 3.284888820374343,
+          "rs30": 10.387686494397364
+        },
+        {
+          "id": "pendle",
+          "symbol": "PENDLE",
+          "rs7": 10.626917004661962,
+          "rs30": -2.431248222052451
+        }
+      ],
+      "missing": [
+        "centrifuge",
+        "maple"
+      ],
+      "rs7": 6.992847612415559,
+      "rs30": 5.751962227895763,
+      "rs200": -3.6320902457934716,
+      "breadth30": 50,
+      "attention": 6,
+      "leader": {
+        "id": "pendle",
+        "symbol": "PENDLE",
+        "rs7": 10.626917004661962
+      },
+      "stage": "ACCELERATING",
+      "heat": 16,
+      "singleCoinEvent": false
+    },
+    {
+      "key": "depin",
+      "name": "DePIN",
+      "members": [
+        {
+          "id": "filecoin",
+          "symbol": "FIL",
+          "rs7": 5.588085201388493,
+          "rs30": -15.254834675478712
+        },
+        {
+          "id": "helium",
+          "symbol": "HNT",
+          "rs7": 9.70675476692946,
+          "rs30": -1.149336859111394
+        },
+        {
+          "id": "akash-network",
+          "symbol": "AKT",
+          "rs7": 5.479908993775218,
+          "rs30": 5.831131212976204
+        },
+        {
+          "id": "theta-token",
+          "symbol": "THETA",
+          "rs7": 8.992579165315572,
+          "rs30": 24.07506472176353
+        },
+        {
+          "id": "arweave",
+          "symbol": "AR",
+          "rs7": 11.619905485357695,
+          "rs30": 2.2965267626952057
+        },
+        {
+          "id": "iotex",
+          "symbol": "IOTX",
+          "rs7": 2.8167011306672984,
+          "rs30": -0.5823616868629422
+        }
+      ],
+      "missing": [],
+      "rs7": 7.367322457238956,
+      "rs30": 2.5360315793303148,
+      "rs200": -16.93292439067944,
+      "breadth30": 50,
+      "attention": 0,
+      "leader": {
+        "id": "arweave",
+        "symbol": "AR",
+        "rs7": 11.619905485357695
+      },
+      "stage": "ACCELERATING",
+      "heat": 9,
+      "singleCoinEvent": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "tokenized-products",
+      "name": "Tokenized Assets",
+      "mcap": 50646732678.418175,
+      "change24h": 134.4886520150173
+    },
+    {
+      "id": "real-world-assets-rwa",
+      "name": "Real World Assets (RWA)",
+      "mcap": 67524343741.85338,
+      "change24h": 68.5170571439487
+    },
+    {
+      "id": "timefi",
+      "name": "TimeFi",
+      "mcap": 778151175.9340432,
+      "change24h": 9.072842068779604
+    },
+    {
+      "id": "made-in-usa",
+      "name": "Made in USA",
+      "mcap": 243401403427.95328,
+      "change24h": 5.39878015831132
+    },
+    {
+      "id": "securitize-ecosystem",
+      "name": "Securitize Ecosystem",
+      "mcap": 1958816300.120468,
+      "change24h": 4.725996445137856
+    },
+    {
+      "id": "tokenized-money-market-fund-mmfs",
+      "name": "Tokenized Money Market Fund (MMFs)",
+      "mcap": 2457008446.910325,
+      "change24h": 3.9886486234437872
+    },
+    {
+      "id": "tokenized-commodities",
+      "name": "Tokenized Commodities",
+      "mcap": 5436996061.193276,
+      "change24h": 3.8778429458109316
+    },
+    {
+      "id": "tokenized-gold",
+      "name": "Tokenized Gold",
+      "mcap": 5214580420.80134,
+      "change24h": 3.7715321347437603
+    },
+    {
+      "id": "venice-ecosystem",
+      "name": "Venice Ecosystem",
+      "mcap": 1219533250.1484816,
+      "change24h": 3.333304188298499
+    },
+    {
+      "id": "chinese-meme",
+      "name": "Chinese Meme",
+      "mcap": 580621761.7536706,
+      "change24h": 2.5128767181248133
+    },
+    {
+      "id": "eur-stablecoin",
+      "name": "EUR Stablecoin",
+      "mcap": 796527713.6899902,
+      "change24h": 1.681990488399375
+    },
+    {
+      "id": "four-meme-ecosystem",
+      "name": "Four.meme Ecosystem (BNB Memes)",
+      "mcap": 550086654.5713336,
+      "change24h": 1.500597629192221
+    }
+  ],
+  "funnel": {
+    "universe": 1000,
+    "excluded": 29,
+    "gated": 130,
+    "gateFails": {
+      "no Binance USDT pair": 632,
+      "volume below $5M/day": 637,
+      "market cap below $50M": 634
+    },
+    "shortlisted": 40,
+    "watchlist": 36,
+    "eligible": 0,
+    "picked": 0
+  },
+  "watchlist": [
+    {
+      "id": "zcash",
+      "symbol": "ZEC",
+      "name": "Zcash",
+      "rank": 10,
+      "price": 851.73,
+      "mcap": 14552737668,
+      "fdv": 14553304792,
+      "vol": 2031958747,
+      "float": 0.9999610312826115,
+      "fdvToMcap": 1.0000389702620178,
+      "turnover": 0.13962725044292332,
+      "rs7": 49.95428425624206,
+      "rs30": 13.646228246420433,
+      "rs200": 151.22725584531835,
+      "scores": {
+        "heat": 91,
+        "strength": 85,
+        "quality": 98,
+        "supplyRisk": 0,
+        "pickScore": 91
+      },
+      "trending": true,
+      "newsCount": 7,
+      "narratives": [
+        "Privacy coins"
+      ],
+      "tech": {
+        "close": 913.9,
+        "sma20": 820.6769999999993,
+        "sma50": 1037.2168000000006,
+        "atr14": 111.99846843371763,
+        "above50": false,
+        "atrAboveSma20": 0.8323595965526207,
+        "ret7": 24.24885118416402
+      },
+      "depthUsd": 2641022.7715,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "near",
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "rank": 21,
+      "price": 2.87,
+      "mcap": 3770694390,
+      "fdv": 3770694482,
+      "vol": 1468832459,
+      "float": 0.9999999756379638,
+      "fdvToMcap": 1.000000024398689,
+      "turnover": 0.3895389832958592,
+      "rs7": 24.011397041234538,
+      "rs30": 25.529269265794884,
+      "rs200": 200.6746869175434,
+      "scores": {
+        "heat": 70,
+        "strength": 90,
+        "quality": 96,
+        "supplyRisk": 0,
+        "pickScore": 85
+      },
+      "trending": true,
+      "newsCount": 0,
+      "narratives": [
+        "AI & agents"
+      ],
+      "tech": {
+        "close": 2.949,
+        "sma20": 3.091200000000001,
+        "sma50": 3.7730599999999987,
+        "atr14": 0.3594851363206775,
+        "above50": false,
+        "atrAboveSma20": -0.3955657289628581,
+        "ret7": -2.383316782522349
+      },
+      "depthUsd": 885190.9445000002,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "rank": 7,
+      "price": 57.64,
+      "mcap": 34184753708,
+      "fdv": 36819672894,
+      "vol": 9994329317,
+      "float": 0.9284371918880693,
+      "fdvToMcap": 1.0770787822111285,
+      "turnover": 0.2923621858554184,
+      "rs7": 7.555191129019412,
+      "rs30": 7.664452320590542,
+      "rs200": 15.792500397931786,
+      "scores": {
+        "heat": 100,
+        "strength": 48,
+        "quality": 97,
+        "supplyRisk": 5,
+        "pickScore": 80
+      },
+      "trending": true,
+      "newsCount": 6,
+      "narratives": [
+        "Layer-1 platforms"
+      ],
+      "tech": {
+        "close": 57.61,
+        "sma20": 70.75150000000004,
+        "sma50": 85.25099999999988,
+        "atr14": 5.429326326775562,
+        "above50": false,
+        "atrAboveSma20": -2.420466041098082,
+        "ret7": -19.60647502093218
+      },
+      "depthUsd": 2061680.897679999,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 48 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "quant-network",
+      "symbol": "QNT",
+      "name": "Quant",
+      "rank": 42,
+      "price": 116.53,
+      "mcap": 1696517477,
+      "fdv": 1703080951,
+      "vol": 79146648,
+      "float": 0.9961461171670827,
+      "fdvToMcap": 1.0038687924462801,
+      "turnover": 0.04665242125295241,
+      "rs7": 7.16820204232429,
+      "rs30": 1.7719539621169789,
+      "rs200": 165.96818941895114,
+      "scores": {
+        "heat": 91,
+        "strength": 54,
+        "quality": 83,
+        "supplyRisk": 0,
+        "pickScore": 76
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Bank rails / ISO 20022"
+      ],
+      "tech": {
+        "close": 117.42,
+        "sma20": 144.67750000000004,
+        "sma50": 171.562,
+        "atr14": 14.409578822043715,
+        "above50": false,
+        "atrAboveSma20": -1.891623644009749,
+        "ret7": -19.827939369111025
+      },
+      "depthUsd": 217193.26038000002,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 54 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
+      "rank": 59,
+      "price": 0.134536,
+      "mcap": 1078707294,
+      "fdv": 1078707294,
+      "vol": 47163022,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.04372179762047664,
+      "rs7": 21.79564530961786,
+      "rs30": 70.76347527691256,
+      "rs200": 152.2317554696365,
+      "scores": {
+        "heat": 60,
+        "strength": 91,
+        "quality": 76,
+        "supplyRisk": 0,
+        "pickScore": 76
+      },
+      "trending": false,
+      "newsCount": 18,
+      "narratives": [],
+      "tech": {
+        "close": 0.13972,
+        "sma20": 0.1483975,
+        "sma50": 0.14382400000000006,
+        "atr14": 0.008081827667612855,
+        "above50": false,
+        "atrAboveSma20": -1.0737051514689209,
+        "ret7": -5.113752122241078
+      },
+      "depthUsd": 163028.84518300006,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "stellar",
+      "symbol": "XLM",
+      "name": "Stellar",
+      "rank": 22,
+      "price": 0.105855,
+      "mcap": 3761231363,
+      "fdv": 5292988921,
+      "vol": 296981797,
+      "float": 0.7106063168497754,
+      "fdvToMcap": 1.4072489592286748,
+      "turnover": 0.07895866229380902,
+      "rs7": 13.56627985477279,
+      "rs30": 13.81172273500666,
+      "rs200": 24.032170003303264,
+      "scores": {
+        "heat": 91,
+        "strength": 67,
+        "quality": 83,
+        "supplyRisk": 20,
+        "pickScore": 74
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Bank rails / ISO 20022"
+      ],
+      "tech": {
+        "close": 0.1036,
+        "sma20": 0.12736999999999998,
+        "sma50": 0.14931800000000003,
+        "atr14": 0.008671391398462515,
+        "above50": false,
+        "atrAboveSma20": -2.74119791250739,
+        "ret7": -18.296529968454255
+      },
+      "depthUsd": 276815.1663000001,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "hedera-hashgraph",
+      "symbol": "HBAR",
+      "name": "Hedera",
+      "rank": 39,
+      "price": 0.04491199,
+      "mcap": 1991080156,
+      "fdv": 2245871358,
+      "vol": 195756061,
+      "float": 0.8865512931544226,
+      "fdvToMcap": 1.127966320809437,
+      "turnover": 0.09831651448591906,
+      "rs7": 12.938884429536635,
+      "rs30": 11.057178793088962,
+      "rs200": -14.613253096593859,
+      "scores": {
+        "heat": 91,
+        "strength": 52,
+        "quality": 85,
+        "supplyRisk": 7,
+        "pickScore": 74
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Bank rails / ISO 20022"
+      ],
+      "tech": {
+        "close": 0.04404,
+        "sma20": 0.052715499999999985,
+        "sma50": 0.06491139999999997,
+        "atr14": 0.004141026343697578,
+        "above50": false,
+        "atrAboveSma20": -2.0950120284077958,
+        "ret7": -18.42933876643823
+      },
+      "depthUsd": 466840.29072999995,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 52 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
+      "rank": 116,
+      "price": 0.03952452,
+      "mcap": 312173909,
+      "fdv": 402718467,
+      "vol": 285799740,
+      "float": 0.7751666114910836,
+      "fdvToMcap": 1.2900452452610318,
+      "turnover": 0.9155144993235165,
+      "rs7": 70.10535884200961,
+      "rs30": 63.20207682164705,
+      "rs200": 64.20958767421283,
+      "scores": {
+        "heat": 70,
+        "strength": 89,
+        "quality": 73,
+        "supplyRisk": 15,
+        "pickScore": 72
+      },
+      "trending": true,
+      "newsCount": 2,
+      "narratives": [],
+      "tech": {
+        "close": 0.03216,
+        "sma20": 0.031125000000000007,
+        "sma50": 0.04015539999999998,
+        "atr14": 0.004691977076101592,
+        "above50": false,
+        "atrAboveSma20": 0.2205893130364442,
+        "ret7": 1.132075471698113
+      },
+      "depthUsd": 98226.03968480004,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "tron",
+      "symbol": "TRX",
+      "name": "TRON",
+      "rank": 9,
+      "price": 0.259794,
+      "mcap": 24698763712,
+      "fdv": 24698966816,
+      "vol": 799643859,
+      "float": 0.9999917768234952,
+      "fdvToMcap": 1.0000082232455991,
+      "turnover": 0.03237586578519675,
+      "rs7": 15.228791350156023,
+      "rs30": 45.16049387133656,
+      "rs200": 24.49188818202512,
+      "scores": {
+        "heat": 40,
+        "strength": 76,
+        "quality": 97,
+        "supplyRisk": 0,
+        "pickScore": 71
+      },
+      "trending": false,
+      "newsCount": 1,
+      "narratives": [],
+      "tech": {
+        "close": 0.2661,
+        "sma20": 0.29998500000000017,
+        "sma50": 0.3145360000000003,
+        "atr14": 0.007426776996742897,
+        "above50": false,
+        "atrAboveSma20": -4.562544427395739,
+        "ret7": -11.565304087736795
+      },
+      "depthUsd": 522506.8136299999,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "heat 40 < 50",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "united-stables",
+      "symbol": "U",
+      "name": "United Stables",
+      "rank": 47,
+      "price": 0.998393,
+      "mcap": 1605554511,
+      "fdv": 1605554511,
+      "vol": 477495222,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.297402061859985,
+      "rs7": 32.78470011003674,
+      "rs30": 78.88952303593825,
+      "rs200": 70.9403684249261,
+      "scores": {
+        "heat": 30,
+        "strength": 90,
+        "quality": 91,
+        "supplyRisk": 0,
+        "pickScore": 70
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [],
+      "tech": {
+        "close": 1.0002,
+        "sma20": 1.0004350000000004,
+        "sma50": 1.0004000000000002,
+        "atr14": 0.0007891286018832221,
+        "above50": false,
+        "atrAboveSma20": -0.29779683493870546,
+        "ret7": -0.029985007496247107
+      },
+      "depthUsd": 13936072.552899998,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "heat 30 < 50",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "avalanche-2",
+      "symbol": "AVAX",
+      "name": "Avalanche",
+      "rank": 30,
+      "price": 5.49,
+      "mcap": 2452518711,
+      "fdv": 2589730231,
+      "vol": 391767877,
+      "float": 0.9470170604616895,
+      "fdvToMcap": 1.0559471857990648,
+      "turnover": 0.1597410348972461,
+      "rs7": 11.268399257916538,
+      "rs30": 11.761380206143524,
+      "rs200": 1.072789852653977,
+      "scores": {
+        "heat": 64,
+        "strength": 56,
+        "quality": 90,
+        "supplyRisk": 3,
+        "pickScore": 69
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Layer-1 platforms"
+      ],
+      "tech": {
+        "close": 5.442,
+        "sma20": 6.638549999999998,
+        "sma50": 7.920899999999998,
+        "atr14": 0.5108797455310269,
+        "above50": false,
+        "atrAboveSma20": -2.3421363059838285,
+        "ret7": -17.719987904445112
+      },
+      "depthUsd": 200019.99533999988,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 56 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "aave",
+      "symbol": "AAVE",
+      "name": "Aave",
+      "rank": 53,
+      "price": 77.48,
+      "mcap": 1196695191,
+      "fdv": 1239664228,
+      "vol": 294188900,
+      "float": 0.9653381648952613,
+      "fdvToMcap": 1.0359064173760852,
+      "turnover": 0.24583444657629613,
+      "rs7": 10.484852673042067,
+      "rs30": 4.853550796073236,
+      "rs200": 48.12424371567303,
+      "scores": {
+        "heat": 66,
+        "strength": 55,
+        "quality": 88,
+        "supplyRisk": 2,
+        "pickScore": 69
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Perp DEX & DeFi"
+      ],
+      "tech": {
+        "close": 77.23,
+        "sma20": 97.83899999999988,
+        "sma50": 119.33239999999999,
+        "atr14": 8.62056870703419,
+        "above50": false,
+        "atrAboveSma20": -2.3906775411677192,
+        "ret7": -19.20703002406109
+      },
+      "depthUsd": 250610.7543700001,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 55 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "bittensor",
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "rank": 41,
+      "price": 146.69,
+      "mcap": 1721555446,
+      "fdv": 1721555446,
+      "vol": 268578884,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.1560094300906995,
+      "rs7": 5.462101116846263,
+      "rs30": 12.362706666833656,
+      "rs200": -4.270107535715429,
+      "scores": {
+        "heat": 70,
+        "strength": 44,
+        "quality": 90,
+        "supplyRisk": 0,
+        "pickScore": 68
+      },
+      "trending": true,
+      "newsCount": 0,
+      "narratives": [
+        "AI & agents"
+      ],
+      "tech": {
+        "close": 143.4,
+        "sma20": 184.26999999999984,
+        "sma50": 217.42999999999995,
+        "atr14": 16.149591437351937,
+        "above50": false,
+        "atrAboveSma20": -2.5307141767978574,
+        "ret7": -23.356493853554237
+      },
+      "depthUsd": 362105.59229,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 44 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "cardano",
+      "symbol": "ADA",
+      "name": "Cardano",
+      "rank": 19,
+      "price": 0.12256,
+      "mcap": 4606854417,
+      "fdv": 5514808899,
+      "vol": 635011053,
+      "float": 0.8353606627669146,
+      "fdvToMcap": 1.1970877305454908,
+      "turnover": 0.13784048626687914,
+      "rs7": 10.838883897958219,
+      "rs30": 10.696669177411877,
+      "rs200": -17.27297777914699,
+      "scores": {
+        "heat": 74,
+        "strength": 47,
+        "quality": 89,
+        "supplyRisk": 11,
+        "pickScore": 66
+      },
+      "trending": false,
+      "newsCount": 1,
+      "narratives": [
+        "Layer-1 platforms"
+      ],
+      "tech": {
+        "close": 0.1216,
+        "sma20": 0.14638500000000004,
+        "sma50": 0.17603999999999992,
+        "atr14": 0.011307511636197271,
+        "above50": false,
+        "atrAboveSma20": -2.191905770024506,
+        "ret7": -18.114478114478104
+      },
+      "depthUsd": 404945.3181099999,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 47 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "shiba-inu",
+      "symbol": "SHIB",
+      "name": "Shiba Inu",
+      "rank": 40,
+      "price": 0.000003,
+      "mcap": 1769818399,
+      "fdv": 1770592220,
+      "vol": 99028241,
+      "float": 0.9995629595828344,
+      "fdvToMcap": 1.000437231865392,
+      "turnover": 0.05595389959554828,
+      "rs7": 9.802970460187455,
+      "rs30": 13.729959511997025,
+      "rs200": -11.117443788926717,
+      "scores": {
+        "heat": 63,
+        "strength": 51,
+        "quality": 85,
+        "supplyRisk": 0,
+        "pickScore": 66
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Memes"
+      ],
+      "tech": {
+        "close": 0.00000295,
+        "sma20": 0.000003641,
+        "sma50": 0.0000042816,
+        "atr14": 2.571585871430925e-7,
+        "above50": false,
+        "atrAboveSma20": -2.687057848919904,
+        "ret7": -20.054200542005418
+      },
+      "depthUsd": 200995.58327444,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 51 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "dogecoin",
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "rank": 13,
+      "price": 0.04636777,
+      "mcap": 7282589306,
+      "fdv": 7282825377,
+      "vol": 1434806750,
+      "float": 0.9999675853023522,
+      "fdvToMcap": 1.0000324158057088,
+      "turnover": 0.19701876485302933,
+      "rs7": 7.974473604473786,
+      "rs30": 8.013332593826439,
+      "rs200": -24.347948126811016,
+      "scores": {
+        "heat": 63,
+        "strength": 36,
+        "quality": 97,
+        "supplyRisk": 0,
+        "pickScore": 65
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Memes"
+      ],
+      "tech": {
+        "close": 0.04704,
+        "sma20": 0.05682950000000002,
+        "sma50": 0.06751520000000003,
+        "atr14": 0.004322096994657818,
+        "above50": false,
+        "atrAboveSma20": -2.264988502594921,
+        "ret7": -18.545454545454554
+      },
+      "depthUsd": 969577.8642499999,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 36 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "bfusd",
+      "symbol": "BFUSD",
+      "name": "BFUSD",
+      "rank": 51,
+      "price": 0.998364,
+      "mcap": 1317840146,
+      "fdv": 1317840146,
+      "vol": 27150140,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.020601997960380848,
+      "rs7": 32.87626449215657,
+      "rs30": 78.8251143701101,
+      "rs200": 71.09971229104302,
+      "scores": {
+        "heat": 30,
+        "strength": 91,
+        "quality": 73,
+        "supplyRisk": 0,
+        "pickScore": 65
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [],
+      "tech": {
+        "close": 0.9995,
+        "sma20": 0.9995750000000004,
+        "sma50": 0.999631999999999,
+        "atr14": 0.0004383061670427298,
+        "above50": false,
+        "atrAboveSma20": -0.17111326656982373,
+        "ret7": 0
+      },
+      "depthUsd": 7752268.062800001,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "heat 30 < 50",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "pepe",
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "rank": 54,
+      "price": 0.00000281,
+      "mcap": 1183836691,
+      "fdv": 1183836691,
+      "vol": 623995805,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.5270961862762539,
+      "rs7": 7.270265098155959,
+      "rs30": 0.7462459588035042,
+      "rs200": 29.29924641133994,
+      "scores": {
+        "heat": 63,
+        "strength": 43,
+        "quality": 90,
+        "supplyRisk": 0,
+        "pickScore": 65
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Memes"
+      ],
+      "tech": {
+        "close": 0.00000279,
+        "sma20": 0.000003507000000000001,
+        "sma50": 0.000004172,
+        "atr14": 3.8272994870615e-7,
+        "above50": false,
+        "atrAboveSma20": -1.8733835761321482,
+        "ret7": -21.408450704225345
+      },
+      "depthUsd": 1256916.72426564,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 43 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "dogwifcoin",
+      "symbol": "WIF",
+      "name": "dogwifhat",
+      "rank": 203,
+      "price": 0.117174,
+      "mcap": 117057752,
+      "fdv": 117057752,
+      "vol": 64054238,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.5472020170009757,
+      "rs7": 13.671665275703159,
+      "rs30": 23.915474360878175,
+      "rs200": 5.567793027550594,
+      "scores": {
+        "heat": 63,
+        "strength": 70,
+        "quality": 62,
+        "supplyRisk": 0,
+        "pickScore": 65
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [
+        "Memes"
+      ],
+      "tech": {
+        "close": 0.1156,
+        "sma20": 0.131085,
+        "sma50": 0.15776600000000002,
+        "atr14": 0.01236088103899704,
+        "above50": false,
+        "atrAboveSma20": -1.252742417886457,
+        "ret7": -19.55462769659012
+      },
+      "depthUsd": 53284.64715,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "ripple",
+      "symbol": "XRP",
+      "name": "XRP",
+      "rank": 6,
+      "price": 0.745082,
+      "mcap": 47365684060,
+      "fdv": 74561374960,
+      "vol": 5178234953,
+      "float": 0.6352576529741594,
+      "fdvToMcap": 1.574164428102635,
+      "turnover": 0.10932461033267299,
+      "rs7": 4.240135233548981,
+      "rs30": 1.6204146844601475,
+      "rs200": -8.0426719792699,
+      "scores": {
+        "heat": 100,
+        "strength": 30,
+        "quality": 87,
+        "supplyRisk": 25,
+        "pickScore": 64
+      },
+      "trending": true,
+      "newsCount": 11,
+      "narratives": [
+        "Bank rails / ISO 20022"
+      ],
+      "tech": {
+        "close": 0.7356,
+        "sma20": 0.9296449999999998,
+        "sma50": 1.1068920000000002,
+        "atr14": 0.06646347170309773,
+        "above50": false,
+        "atrAboveSma20": -2.919573639890914,
+        "ret7": -22.47865950047423
+      },
+      "depthUsd": 2194585.757700002,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 30 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "binancecoin",
+      "symbol": "BNB",
+      "name": "BNB",
+      "rank": 5,
+      "price": 441.3,
+      "mcap": 58013092436,
+      "fdv": 58013092436,
+      "vol": 2458267477,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.04237435678354776,
+      "rs7": 6.214816153604907,
+      "rs30": 10.607212697095015,
+      "rs200": 17.183464522456184,
+      "scores": {
+        "heat": 40,
+        "strength": 49,
+        "quality": 99,
+        "supplyRisk": 0,
+        "pickScore": 63
+      },
+      "trending": false,
+      "newsCount": 1,
+      "narratives": [],
+      "tech": {
+        "close": 430.47,
+        "sma20": 555.1180000000002,
+        "sma50": 646.1067999999997,
+        "atr14": 34.20176536215268,
+        "above50": false,
+        "atrAboveSma20": -3.644490238446415,
+        "ret7": -22.398687626189783
+      },
+      "depthUsd": 3017988.2297000014,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "heat 40 < 50",
+        "strength 49 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "hyperliquid",
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "rank": 11,
+      "price": 59.77,
+      "mcap": 14206121282,
+      "fdv": 56785588655,
+      "vol": 2145179677,
+      "float": 0.25017124271132374,
+      "fdvToMcap": 3.997261992050618,
+      "turnover": 0.15100389715228393,
+      "rs7": 25.488653458714982,
+      "rs30": 27.832057982112303,
+      "rs200": 114.18451369313215,
+      "scores": {
+        "heat": 100,
+        "strength": 88,
+        "quality": 73,
+        "supplyRisk": 75,
+        "pickScore": 62
+      },
+      "trending": true,
+      "newsCount": 7,
+      "narratives": [
+        "Perp DEX & DeFi"
+      ],
+      "tech": {
+        "close": 61.59,
+        "sma20": 64.71650000000001,
+        "sma50": 73.28500000000003,
+        "atr14": 5.675820724827811,
+        "above50": false,
+        "atrAboveSma20": -0.5508454462495125,
+        "ret7": -3.11467673430863
+      },
+      "depthUsd": 831982.35905,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "rank": 71,
+      "price": 0.04708819,
+      "mcap": 781898540,
+      "fdv": 1129952047,
+      "vol": 36520818,
+      "float": 0.6919749750264564,
+      "fdvToMcap": 1.445138965216638,
+      "turnover": 0.04670787337702408,
+      "rs7": 24.98099607163551,
+      "rs30": 97.72816322587228,
+      "rs200": 154.29107383388873,
+      "scores": {
+        "heat": 50,
+        "strength": 94,
+        "quality": 62,
+        "supplyRisk": 21,
+        "pickScore": 62
+      },
+      "trending": false,
+      "newsCount": 2,
+      "narratives": [],
+      "tech": {
+        "close": 0.04582,
+        "sma20": 0.04840849999999999,
+        "sma50": 0.04399519999999999,
+        "atr14": 0.004860752493778283,
+        "above50": true,
+        "atrAboveSma20": -0.5325307148046005,
+        "ret7": -8.960858334989075
+      },
+      "depthUsd": 235521.5297100001,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "sky",
+      "symbol": "SKY",
+      "name": "Sky",
+      "rank": 62,
+      "price": 0.04273285,
+      "mcap": 993924208,
+      "fdv": 1001585948,
+      "vol": 32306190,
+      "float": 0.9923503925601898,
+      "fdvToMcap": 1.0077085757025852,
+      "turnover": 0.03250367557201102,
+      "rs7": 11.316108420733695,
+      "rs30": 12.915547715192055,
+      "rs200": 4.877702299104358,
+      "scores": {
+        "heat": 50,
+        "strength": 59,
+        "quality": 73,
+        "supplyRisk": 0,
+        "pickScore": 61
+      },
+      "trending": false,
+      "newsCount": 2,
+      "narratives": [],
+      "tech": {
+        "close": 0.0401,
+        "sma20": 0.04709700000000001,
+        "sma50": 0.0585686,
+        "atr14": 0.005793274001544176,
+        "above50": false,
+        "atrAboveSma20": -1.2077799182526123,
+        "ret7": -22.854944209311277
+      },
+      "depthUsd": 154555.48337,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "strength 59 < 60",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    },
+    {
+      "id": "nvidia-bstocks",
+      "symbol": "NVDAB",
+      "name": "NVIDIA (bStocks Tokenized Stock)",
+      "rank": 167,
+      "price": 134.13,
+      "mcap": 153587571,
+      "fdv": 153587571,
+      "vol": 104761986,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.6820993737833122,
+      "rs7": 20.246758700609725,
+      "rs30": 21.495139829424392,
+      "rs200": 71.15345447574842,
+      "scores": {
+        "heat": 30,
+        "strength": 83,
+        "quality": 70,
+        "supplyRisk": 0,
+        "pickScore": 61
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [],
+      "tech": {
+        "close": 134.08,
+        "sma20": 149.4505000000001,
+        "sma50": 179.2897999999999,
+        "atr14": 11.09390626371092,
+        "above50": false,
+        "atrAboveSma20": -1.38549034349409,
+        "ret7": -10.085836909871237
+      },
+      "depthUsd": 374562.3388899997,
+      "eligible": false,
+      "pickFails": [
+        "BTC regime not bullish",
+        "heat 30 < 50",
+        "below its 50-day average"
+      ],
+      "bookBlockers": [],
+      "vetoes": []
+    }
+  ],
+  "rejects": [
+    {
+      "id": "algorand",
+      "symbol": "ALGO",
+      "name": "Algorand",
+      "rank": 63,
+      "price": 0.108344,
+      "mcap": 984401357,
+      "fdv": 984409059,
+      "vol": 257453697,
+      "float": 0.9999921768182405,
+      "fdvToMcap": 1.0000078240444765,
+      "turnover": 0.2615332609705047,
+      "rs7": 76.5302813644555,
+      "rs30": 88.18762960007587,
+      "rs200": 67.41905725254205,
+      "scores": {
+        "heat": 100,
+        "strength": 92,
+        "quality": 87,
+        "supplyRisk": 0,
+        "pickScore": 93
+      },
+      "trending": true,
+      "newsCount": 1,
+      "narratives": [
+        "Bank rails / ISO 20022"
+      ],
+      "tech": {
+        "close": 0.1056,
+        "sma20": 0.08074,
+        "sma50": 0.09169999999999998,
+        "atr14": 0.008116104514546012,
+        "above50": true,
+        "atrAboveSma20": 3.063045819018827,
+        "ret7": 29.889298892988926
+      },
+      "depthUsd": null,
+      "eligible": false,
+      "pickFails": [],
+      "bookBlockers": [],
+      "vetoes": [
+        "EXTENDED — watch, don't chase"
+      ]
+    },
+    {
+      "id": "bittorrent",
+      "symbol": "BTT",
+      "name": "BitTorrent",
+      "rank": 121,
+      "price": 2.70463e-7,
+      "mcap": 262271103,
+      "fdv": 262271103,
+      "vol": 24371319,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.09292414879575964,
+      "rs7": 19.67757111190258,
+      "rs30": 32.74375549039148,
+      "rs200": 43.66449815239846,
+      "scores": {
+        "heat": 30,
+        "strength": 80,
+        "quality": 63,
+        "supplyRisk": 0,
+        "pickScore": 58
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [],
+      "tech": null,
+      "depthUsd": 0,
+      "eligible": false,
+      "pickFails": [],
+      "bookBlockers": [],
+      "vetoes": [
+        "thin order book ($0 bids within 2%)"
+      ]
+    },
+    {
+      "id": "beam-2",
+      "symbol": "BEAM",
+      "name": "Beam",
+      "rank": 156,
+      "price": 0.00303672,
+      "mcap": 174520206,
+      "fdv": 174520206,
+      "vol": 9237441,
+      "float": 1,
+      "fdvToMcap": 1,
+      "turnover": 0.05293049562409982,
+      "rs7": 27.080863708609982,
+      "rs30": 14.012999815719663,
+      "rs200": 199.62602970197048,
+      "scores": {
+        "heat": 30,
+        "strength": 86,
+        "quality": 51,
+        "supplyRisk": 0,
+        "pickScore": 56
+      },
+      "trending": false,
+      "newsCount": 0,
+      "narratives": [],
+      "tech": null,
+      "depthUsd": 0,
+      "eligible": false,
+      "pickFails": [],
+      "bookBlockers": [],
+      "vetoes": [
+        "thin order book ($0 bids within 2%)"
+      ]
+    },
+    {
+      "id": "thorchain",
+      "symbol": "RUNE",
+      "name": "THORChain",
+      "rank": 178,
+      "price": 0.416405,
+      "mcap": 136924270,
+      "fdv": 147365468,
+      "vol": 195865364,
+      "float": 0.9291475948086587,
+      "fdvToMcap": 1.076255276000376,
+      "turnover": 1.4304649131961777,
+      "rs7": -3.460974170604769,
+      "rs30": 17.14326097496828,
+      "rs200": 54.572450113046855,
+      "scores": {
+        "heat": 50,
+        "strength": 53,
+        "quality": 69,
+        "supplyRisk": 4,
+        "pickScore": 56
+      },
+      "trending": false,
+      "newsCount": 2,
+      "narratives": [],
+      "tech": {
+        "close": 0.409,
+        "sma20": 0.5289499999999995,
+        "sma50": 0.5794400000000005,
+        "atr14": 0.04588313471651991,
+        "above50": false,
+        "atrAboveSma20": -2.61425032838509,
+        "ret7": -27.86596119929453
+      },
+      "depthUsd": null,
+      "eligible": false,
+      "pickFails": [],
+      "bookBlockers": [],
+      "vetoes": [
+        "volume 1.4× market cap (frenzy/wash)"
+      ]
+    }
+  ],
+  "picksToday": [],
+  "book": {
+    "cash": 8588.57,
+    "equity": 8588.57,
+    "returnPct": -14.11,
+    "open": [],
+    "closed": [
+      {
+        "id": "algorand",
+        "symbol": "ALGO",
+        "name": "Algorand",
+        "entryTime": 1791072000,
+        "entryDay": "2026-10-04",
+        "entry": 0.1315314,
+        "qty": 7602.7473287747,
+        "notional": 1000,
+        "initialStop": 0.1132,
+        "stop": 0.1195,
+        "fees": 1.9076,
+        "btcEntry": 84753.57,
+        "lastBarTime": 1791331200,
+        "reason": "heat 66, strength 67, quality 82, supply risk 0 · Bank rails / ISO 20022",
+        "scoresAtEntry": {
+          "heat": 66,
+          "strength": 67,
+          "quality": 82,
+          "supplyRisk": 0,
+          "pickScore": 72
+        },
+        "lastClose": 0.1235,
+        "exit": 0.1193805,
+        "exitTime": 1791331200,
+        "exitReason": "stop hit",
+        "pnl": -94.29,
+        "retPct": -9.43,
+        "r": -0.68,
+        "btcRetPct": -1.69,
+        "vsBtcPct": -7.74
+      },
+      {
+        "id": "avalanche-2",
+        "symbol": "AVAX",
+        "name": "Avalanche",
+        "entryTime": 1790812800,
+        "entryDay": "2026-10-01",
+        "entry": 10.948938,
+        "qty": 91.3330589688,
+        "notional": 1000,
+        "initialStop": 10.207,
+        "stop": 10.616,
+        "fees": 1.9686,
+        "btcEntry": 83623.59,
+        "lastBarTime": 1791417600,
+        "reason": "heat 73, strength 69, quality 93, supply risk 4 · Layer-1 platforms",
+        "scoresAtEntry": {
+          "heat": 73,
+          "strength": 69,
+          "quality": 93,
+          "supplyRisk": 4,
+          "pickScore": 77
+        },
+        "lastClose": 11.13,
+        "exit": 10.605384,
+        "exitTime": 1791417600,
+        "exitReason": "stop hit",
+        "pnl": -33.35,
+        "retPct": -3.33,
+        "r": -0.49,
+        "btcRetPct": -2.24,
+        "vsBtcPct": -1.09
+      },
+      {
+        "id": "near",
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "entryTime": 1790899200,
+        "entryDay": "2026-10-02",
+        "entry": 4.813809,
+        "qty": 207.7357036808,
+        "notional": 1000,
+        "initialStop": 4.332,
+        "stop": 4.692,
+        "fees": 1.9737,
+        "btcEntry": 84880.05,
+        "lastBarTime": 1791417600,
+        "reason": "heat 100, strength 90, quality 97, supply risk 0 · AI & agents",
+        "scoresAtEntry": {
+          "heat": 100,
+          "strength": 90,
+          "quality": 97,
+          "supplyRisk": 0,
+          "pickScore": 96
+        },
+        "lastClose": 5.335,
+        "exit": 4.687308,
+        "exitTime": 1791417600,
+        "exitReason": "stop hit",
+        "pnl": -28.25,
+        "retPct": -2.83,
+        "r": -0.28,
+        "btcRetPct": -3.68,
+        "vsBtcPct": 0.85
+      },
+      {
+        "id": "quant-network",
+        "symbol": "QNT",
+        "name": "Quant",
+        "entryTime": 1791158400,
+        "entryDay": "2026-10-05",
+        "entry": 252.79254,
+        "qty": 3.9558129366,
+        "notional": 1000,
+        "initialStop": 156.55868979,
+        "stop": 230.71,
+        "fees": 1.9117,
+        "btcEntry": 86530,
+        "lastBarTime": 1791417600,
+        "reason": "heat 83, strength 67, quality 92, supply risk 0 · Bank rails / ISO 20022",
+        "scoresAtEntry": {
+          "heat": 83,
+          "strength": 67,
+          "quality": 92,
+          "supplyRisk": 0,
+          "pickScore": 81
+        },
+        "lastClose": 253.4,
+        "exit": 230.47929,
+        "exitTime": 1791417600,
+        "exitReason": "stop hit",
+        "pnl": -90.18,
+        "retPct": -9.02,
+        "r": -0.24,
+        "btcRetPct": -5.52,
+        "vsBtcPct": -3.5
+      },
+      {
+        "id": "zcash",
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "entryTime": 1791417600,
+        "entryDay": "2026-10-08",
+        "entry": 1329.08776,
+        "qty": 0.7523957635,
+        "notional": 1000,
+        "initialStop": 1301.48,
+        "stop": 1301.48,
+        "fees": 1.9782,
+        "btcEntry": 83321.81,
+        "lastBarTime": 1791417600,
+        "reason": "heat 69, strength 61, quality 98, supply risk 0 · Privacy coins",
+        "scoresAtEntry": {
+          "heat": 69,
+          "strength": 61,
+          "quality": 98,
+          "supplyRisk": 0,
+          "pickScore": 76
+        },
+        "exit": 1300.17852,
+        "exitTime": 1791417600,
+        "exitReason": "stop hit",
+        "pnl": -23.73,
+        "retPct": -2.37,
+        "r": -1.14,
+        "btcRetPct": -1.88,
+        "vsBtcPct": -0.49
+      },
+      {
+        "id": "aave",
+        "symbol": "AAVE",
+        "name": "Aave",
+        "entryTime": 1790985600,
+        "entryDay": "2026-10-03",
+        "entry": 179.7796,
+        "qty": 5.5623663641,
+        "notional": 1000,
+        "initialStop": 150.94832262,
+        "stop": 166.17,
+        "fees": 1.9234,
+        "btcEntry": 84518,
+        "lastBarTime": 1791763200,
+        "reason": "heat 81, strength 80, quality 92, supply risk 2 · Perp DEX & DeFi",
+        "scoresAtEntry": {
+          "heat": 81,
+          "strength": 80,
+          "quality": 92,
+          "supplyRisk": 2,
+          "pickScore": 84
+        },
+        "lastClose": 171.67,
+        "exit": 166.00383,
+        "exitTime": 1791763200,
+        "exitReason": "stop hit",
+        "pnl": -78.55,
+        "retPct": -7.85,
+        "r": -0.49,
+        "btcRetPct": -3.16,
+        "vsBtcPct": -4.69
+      },
+      {
+        "id": "just",
+        "symbol": "JST",
+        "name": "JUST",
+        "entryTime": 1791504000,
+        "entryDay": "2026-10-09",
+        "entry": 0.14007994,
+        "qty": 7138.7808989638,
+        "notional": 1000,
+        "initialStop": 0.12706101,
+        "stop": 0.13592,
+        "fees": 1.9693,
+        "btcEntry": 81754.46,
+        "lastBarTime": 1792022400,
+        "reason": "heat 60, strength 88, quality 77, supply risk 0",
+        "scoresAtEntry": {
+          "heat": 60,
+          "strength": 88,
+          "quality": 77,
+          "supplyRisk": 0,
+          "pickScore": 75
+        },
+        "lastClose": 0.1419,
+        "exit": 0.13578408,
+        "exitTime": 1792022400,
+        "exitReason": "stop hit",
+        "pnl": -32.64,
+        "retPct": -3.26,
+        "r": -0.35,
+        "btcRetPct": 0.6,
+        "vsBtcPct": -3.86
+      },
+      {
+        "id": "render-token",
+        "symbol": "RENDER",
+        "name": "Render",
+        "entryTime": 1791590400,
+        "entryDay": "2026-10-10",
+        "entry": 1.9019,
+        "qty": 525.7899994742,
+        "notional": 1000,
+        "initialStop": 1.828,
+        "stop": 1.828,
+        "fees": 1.9602,
+        "btcEntry": 82635.56,
+        "lastBarTime": 1792022400,
+        "reason": "heat 73, strength 61, quality 78, supply risk 2 · AI & agents",
+        "scoresAtEntry": {
+          "heat": 73,
+          "strength": 61,
+          "quality": 78,
+          "supplyRisk": 2,
+          "pickScore": 70
+        },
+        "lastClose": 1.926,
+        "exit": 1.826172,
+        "exitTime": 1792022400,
+        "exitReason": "stop hit",
+        "pnl": -41.78,
+        "retPct": -4.18,
+        "r": -1.08,
+        "btcRetPct": -0.47,
+        "vsBtcPct": -3.71
+      },
+      {
+        "id": "internet-computer",
+        "symbol": "ICP",
+        "name": "Internet Computer",
+        "entryTime": 1791763200,
+        "entryDay": "2026-10-12",
+        "entry": 3.474471,
+        "qty": 287.8135980988,
+        "notional": 1000,
+        "initialStop": 2.913,
+        "stop": 2.913,
+        "fees": 1.8376,
+        "btcEntry": 83773.12,
+        "lastBarTime": 1792022400,
+        "reason": "heat 50, strength 63, quality 86, supply risk 0",
+        "scoresAtEntry": {
+          "heat": 50,
+          "strength": 63,
+          "quality": 86,
+          "supplyRisk": 0,
+          "pickScore": 66
+        },
+        "lastClose": 3.06,
+        "exit": 2.910087,
+        "exitTime": 1792022400,
+        "exitReason": "stop hit",
+        "pnl": -164.27,
+        "retPct": -16.43,
+        "r": -1.02,
+        "btcRetPct": -1.82,
+        "vsBtcPct": -14.61
+      },
+      {
+        "id": "arbitrum",
+        "symbol": "ARB",
+        "name": "Arbitrum",
+        "entryTime": 1791849600,
+        "entryDay": "2026-10-13",
+        "entry": 0.1797796,
+        "qty": 5562.3663641481,
+        "notional": 1000,
+        "initialStop": 0.1727,
+        "stop": 0.1727,
+        "fees": 1.9597,
+        "btcEntry": 81850.01,
+        "lastBarTime": 1792022400,
+        "reason": "heat 60, strength 66, quality 77, supply risk 22",
+        "scoresAtEntry": {
+          "heat": 60,
+          "strength": 66,
+          "quality": 77,
+          "supplyRisk": 22,
+          "pickScore": 60
+        },
+        "lastClose": 0.1819,
+        "exit": 0.1725273,
+        "exitTime": 1792022400,
+        "exitReason": "stop hit",
+        "pnl": -42.3,
+        "retPct": -4.23,
+        "r": -1.07,
+        "btcRetPct": 0.48,
+        "vsBtcPct": -4.71
+      },
+      {
+        "id": "aptos",
+        "symbol": "APT",
+        "name": "Aptos",
+        "entryTime": 1792195200,
+        "entryDay": "2026-10-17",
+        "entry": 0.8503495,
+        "qty": 1175.9870500306,
+        "notional": 1000,
+        "initialStop": 0.7367,
+        "stop": 0.7367,
+        "fees": 1.8655,
+        "btcEntry": 81615.91,
+        "lastBarTime": 1792281600,
+        "reason": "heat 76, strength 60, quality 73, supply risk 18 · Layer-1 platforms",
+        "scoresAtEntry": {
+          "heat": 76,
+          "strength": 60,
+          "quality": 73,
+          "supplyRisk": 18,
+          "pickScore": 64
+        },
+        "lastClose": 0.7966,
+        "exit": 0.7359633,
+        "exitTime": 1792281600,
+        "exitReason": "stop hit",
+        "pnl": -136.38,
+        "retPct": -13.64,
+        "r": -1.02,
+        "btcRetPct": 0.61,
+        "vsBtcPct": -14.25
+      },
+      {
+        "id": "sei-network",
+        "symbol": "SEI",
+        "name": "Sei",
+        "entryTime": 1792281600,
+        "entryDay": "2026-10-18",
+        "entry": 0.06264258,
+        "qty": 15963.5825982902,
+        "notional": 1000,
+        "initialStop": 0.06234,
+        "stop": 0.06234,
+        "fees": 1.9942,
+        "btcEntry": 81491.04,
+        "lastBarTime": 1792281600,
+        "reason": "heat 71, strength 66, quality 62, supply risk 22 · Layer-1 platforms",
+        "scoresAtEntry": {
+          "heat": 71,
+          "strength": 66,
+          "quality": 62,
+          "supplyRisk": 22,
+          "pickScore": 59
+        },
+        "exit": 0.06227766,
+        "exitTime": 1792281600,
+        "exitReason": "stop hit",
+        "pnl": -7.82,
+        "retPct": -0.78,
+        "r": -1.62,
+        "btcRetPct": 0.77,
+        "vsBtcPct": -1.55
+      },
+      {
+        "id": "sui",
+        "symbol": "SUI",
+        "name": "Sui",
+        "entryTime": 1792368000,
+        "entryDay": "2026-10-19",
+        "entry": 0.997997,
+        "qty": 1002.0070200612,
+        "notional": 1000,
+        "initialStop": 0.9764,
+        "stop": 0.9764,
+        "fees": 1.9774,
+        "btcEntry": 82116,
+        "lastBarTime": 1792454400,
+        "reason": "heat 88, strength 63, quality 75, supply risk 47 · Layer-1 platforms",
+        "scoresAtEntry": {
+          "heat": 88,
+          "strength": 63,
+          "quality": 75,
+          "supplyRisk": 47,
+          "pickScore": 60
+        },
+        "lastClose": 0.9992,
+        "exit": 0.9754236,
+        "exitTime": 1792454400,
+        "exitReason": "stop hit",
+        "pnl": -24.6,
+        "retPct": -2.46,
+        "r": -1.14,
+        "btcRetPct": 1.11,
+        "vsBtcPct": -3.57
+      },
+      {
+        "id": "near",
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "entryTime": 1792627200,
+        "entryDay": "2026-10-22",
+        "entry": 5.268263,
+        "qty": 189.8158842867,
+        "notional": 1000,
+        "initialStop": 4.863,
+        "stop": 4.863,
+        "fees": 1.9222,
+        "btcEntry": 84093.42,
+        "lastBarTime": 1792627200,
+        "reason": "heat 95, strength 87, quality 97, supply risk 0 · AI & agents",
+        "scoresAtEntry": {
+          "heat": 95,
+          "strength": 87,
+          "quality": 97,
+          "supplyRisk": 0,
+          "pickScore": 93
+        },
+        "exit": 4.858137,
+        "exitTime": 1792627200,
+        "exitReason": "stop hit",
+        "pnl": -79.77,
+        "retPct": -7.98,
+        "r": -1.04,
+        "btcRetPct": -3.18,
+        "vsBtcPct": -4.8
+      },
+      {
+        "id": "celestia",
+        "symbol": "TIA",
+        "name": "Celestia",
+        "entryTime": 1791676800,
+        "entryDay": "2026-10-11",
+        "entry": 0.6025019,
+        "qty": 1659.7458032912,
+        "notional": 1000,
+        "initialStop": 0.47371336,
+        "stop": 0.5527,
+        "fees": 1.9164,
+        "btcEntry": 82988.35,
+        "lastBarTime": 1792713600,
+        "reason": "heat 50, strength 89, quality 78, supply risk 11",
+        "scoresAtEntry": {
+          "heat": 50,
+          "strength": 89,
+          "quality": 78,
+          "supplyRisk": 11,
+          "pickScore": 69
+        },
+        "lastClose": 0.5594,
+        "exit": 0.5521473,
+        "exitTime": 1792713600,
+        "exitReason": "stop hit",
+        "pnl": -85.49,
+        "retPct": -8.55,
+        "r": -0.4,
+        "btcRetPct": -2.17,
+        "vsBtcPct": -6.38
+      },
+      {
+        "id": "injective-protocol",
+        "symbol": "INJ",
+        "name": "Injective",
+        "entryTime": 1792108800,
+        "entryDay": "2026-10-16",
+        "entry": 8.549541,
+        "qty": 116.9653435196,
+        "notional": 1000,
+        "initialStop": 6.757,
+        "stop": 7.665,
+        "fees": 1.8956,
+        "btcEntry": 82245.93,
+        "lastBarTime": 1792713600,
+        "reason": "heat 50, strength 94, quality 88, supply risk 0",
+        "scoresAtEntry": {
+          "heat": 50,
+          "strength": 94,
+          "quality": 88,
+          "supplyRisk": 0,
+          "pickScore": 77
+        },
+        "lastClose": 7.91,
+        "exit": 7.657335,
+        "exitTime": 1792713600,
+        "exitReason": "stop hit",
+        "pnl": -106.25,
+        "retPct": -10.63,
+        "r": -0.51,
+        "btcRetPct": -1.28,
+        "vsBtcPct": -9.35
+      },
+      {
+        "id": "quant-network",
+        "symbol": "QNT",
+        "name": "Quant",
+        "entryTime": 1792713600,
+        "entryDay": "2026-10-23",
+        "entry": 187.47729,
+        "qty": 5.3339793849,
+        "notional": 1000,
+        "initialStop": 187.28,
+        "stop": 187.28,
+        "fees": 1.9979,
+        "btcEntry": 81416.09,
+        "lastBarTime": 1792713600,
+        "reason": "heat 70, strength 70, quality 85, supply risk 0 · Bank rails / ISO 20022",
+        "scoresAtEntry": {
+          "heat": 70,
+          "strength": 70,
+          "quality": 85,
+          "supplyRisk": 0,
+          "pickScore": 75
+        },
+        "exit": 187.09272,
+        "exitTime": 1792713600,
+        "exitReason": "stop hit",
+        "pnl": -4.05,
+        "retPct": -0.4,
+        "r": -3.85,
+        "btcRetPct": -0.28,
+        "vsBtcPct": -0.12
+      },
+      {
+        "id": "jupiter-exchange-solana",
+        "symbol": "JUP",
+        "name": "Jupiter",
+        "entryTime": 1792540800,
+        "entryDay": "2026-10-21",
+        "entry": 0.315315,
+        "qty": 3171.4317428603,
+        "notional": 1000,
+        "initialStop": 0.2895,
+        "stop": 0.2895,
+        "fees": 1.9172,
+        "btcEntry": 83028.14,
+        "lastBarTime": 1792800000,
+        "reason": "heat 77, strength 65, quality 66, supply risk 39 · Perp DEX & DeFi",
+        "scoresAtEntry": {
+          "heat": 77,
+          "strength": 65,
+          "quality": 66,
+          "supplyRisk": 39,
+          "pickScore": 56
+        },
+        "lastClose": 0.2998,
+        "exit": 0.2892105,
+        "exitTime": 1792800000,
+        "exitReason": "stop hit",
+        "pnl": -84.71,
+        "retPct": -8.47,
+        "r": -1.03,
+        "btcRetPct": -2.58,
+        "vsBtcPct": -5.89
+      },
+      {
+        "id": "ethena",
+        "symbol": "ENA",
+        "name": "Ethena",
+        "entryTime": 1792972800,
+        "entryDay": "2026-10-26",
+        "entry": 0.2071069,
+        "qty": 4828.4243547656,
+        "notional": 1000,
+        "initialStop": 0.1883,
+        "stop": 0.1893,
+        "fees": 1.9131,
+        "btcEntry": 80154.09,
+        "lastBarTime": 1793232000,
+        "reason": "heat 50, strength 70, quality 89, supply risk 7",
+        "scoresAtEntry": {
+          "heat": 50,
+          "strength": 70,
+          "quality": 89,
+          "supplyRisk": 7,
+          "pickScore": 67
+        },
+        "lastClose": 0.2097,
+        "exit": 0.1891107,
+        "exitTime": 1793232000,
+        "exitReason": "stop hit",
+        "pnl": -88.81,
+        "retPct": -8.88,
+        "r": -0.98,
+        "btcRetPct": -2.7,
+        "vsBtcPct": -6.18
+      },
+      {
+        "id": "zcash",
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "entryTime": 1793145600,
+        "entryDay": "2026-10-28",
+        "entry": 1310.8095,
+        "qty": 0.7628873608,
+        "notional": 1000,
+        "initialStop": 1130.78,
+        "stop": 1182.98,
+        "fees": 1.9016,
+        "btcEntry": 80909.77,
+        "lastBarTime": 1793318400,
+        "reason": "heat 100, strength 81, quality 98, supply risk 0 · Privacy coins",
+        "scoresAtEntry": {
+          "heat": 100,
+          "strength": 81,
+          "quality": 98,
+          "supplyRisk": 0,
+          "pickScore": 93
+        },
+        "lastClose": 1223,
+        "exit": 1181.79702,
+        "exitTime": 1793318400,
+        "exitReason": "stop hit",
+        "pnl": -100.32,
+        "retPct": -10.03,
+        "r": -0.73,
+        "btcRetPct": -4.38,
+        "vsBtcPct": -5.65
+      },
+      {
+        "id": "just",
+        "symbol": "JST",
+        "name": "JUST",
+        "entryTime": 1793232000,
+        "entryDay": "2026-10-29",
+        "entry": 0.14112098,
+        "qty": 7086.1185912966,
+        "notional": 1000,
+        "initialStop": 0.13903,
+        "stop": 0.13903,
+        "fees": 1.9842,
+        "btcEntry": 81343.51,
+        "lastBarTime": 1793318400,
+        "reason": "heat 60, strength 91, quality 75, supply risk 0",
+        "scoresAtEntry": {
+          "heat": 60,
+          "strength": 91,
+          "quality": 75,
+          "supplyRisk": 0,
+          "pickScore": 75
+        },
+        "lastClose": 0.14174,
+        "exit": 0.13889097,
+        "exitTime": 1793318400,
+        "exitReason": "stop hit",
+        "pnl": -17.79,
+        "retPct": -1.78,
+        "r": -1.2,
+        "btcRetPct": -4.89,
+        "vsBtcPct": 3.11
+      },
+      {
+        "id": "midnight-3",
+        "symbol": "NIGHT",
+        "name": "Midnight",
+        "entryTime": 1793318400,
+        "entryDay": "2026-10-30",
+        "entry": 0.03660657,
+        "qty": 27317.500656303,
+        "notional": 1000,
+        "initialStop": 0.03657,
+        "stop": 0.03657,
+        "fees": 1.998,
+        "btcEntry": 77991.89,
+        "lastBarTime": 1793318400,
+        "reason": "heat 60, strength 73, quality 59, supply risk 21",
+        "scoresAtEntry": {
+          "heat": 60,
+          "strength": 73,
+          "quality": 59,
+          "supplyRisk": 21,
+          "pickScore": 57
+        },
+        "exit": 0.03653343,
+        "exitTime": 1793318400,
+        "exitReason": "stop hit",
+        "pnl": -4,
+        "retPct": -0.4,
+        "r": -4,
+        "btcRetPct": -0.8,
+        "vsBtcPct": 0.4
+      },
+      {
+        "id": "quant-network",
+        "symbol": "QNT",
+        "name": "Quant",
+        "entryTime": 1794009600,
+        "entryDay": "2026-11-07",
+        "entry": 194.2941,
+        "qty": 5.146836677,
+        "notional": 1000,
+        "initialStop": 182.89,
+        "stop": 188.77,
+        "fees": 1.9706,
+        "btcEntry": 75844,
+        "lastBarTime": 1794268800,
+        "reason": "heat 54, strength 75, quality 85, supply risk 0 · Bank rails / ISO 20022",
+        "scoresAtEntry": {
+          "heat": 54,
+          "strength": 75,
+          "quality": 85,
+          "supplyRisk": 0,
+          "pickScore": 71
+        },
+        "lastClose": 194.86,
+        "exit": 188.58123,
+        "exitTime": 1794268800,
+        "exitReason": "stop hit",
+        "pnl": -31.37,
+        "retPct": -3.14,
+        "r": -0.53,
+        "btcRetPct": -2.7,
+        "vsBtcPct": -0.44
+      },
+      {
+        "id": "pepe",
+        "symbol": "PEPE",
+        "name": "Pepe",
+        "entryTime": 1793059200,
+        "entryDay": "2026-10-27",
+        "entry": 0.00000432,
+        "qty": 231250231.25023124,
+        "notional": 1000,
+        "initialStop": 0.00000388,
+        "stop": 0.00000478,
+        "fees": 2.1054,
+        "btcEntry": 80150.56,
+        "lastBarTime": 1794355200,
+        "reason": "heat 55, strength 81, quality 91, supply risk 0 · Memes",
+        "scoresAtEntry": {
+          "heat": 55,
+          "strength": 81,
+          "quality": 91,
+          "supplyRisk": 0,
+          "pickScore": 76
+        },
+        "lastClose": 0.00000538,
+        "exit": 0.00000478,
+        "exitTime": 1794355200,
+        "exitReason": "stop hit",
+        "pnl": 103.27,
+        "retPct": 10.33,
+        "r": 1.01,
+        "btcRetPct": -7.65,
+        "vsBtcPct": 17.98
+      },
+      {
+        "id": "injective-protocol",
+        "symbol": "INJ",
+        "name": "Injective",
+        "entryTime": 1793923200,
+        "entryDay": "2026-11-06",
+        "entry": 8.155147,
+        "qty": 122.6219466062,
+        "notional": 1000,
+        "initialStop": 6.983,
+        "stop": 7.248,
+        "fees": 1.8879,
+        "btcEntry": 76088.01,
+        "lastBarTime": 1794528000,
+        "reason": "heat 50, strength 96, quality 84, supply risk 0",
+        "scoresAtEntry": {
+          "heat": 50,
+          "strength": 96,
+          "quality": 84,
+          "supplyRisk": 0,
+          "pickScore": 77
+        },
+        "lastClose": 7.455,
+        "exit": 7.240752,
+        "exitTime": 1794528000,
+        "exitReason": "stop hit",
+        "pnl": -114.01,
+        "retPct": -11.4,
+        "r": -0.79,
+        "btcRetPct": -10.22,
+        "vsBtcPct": -1.18
+      }
+    ],
+    "stats": {
+      "trades": 25,
+      "winRate": 4,
+      "beatBtcRate": 16,
+      "avgR": -0.99,
+      "totalPnl": -1411.44
+    }
+  },
+  "bookConfig": {
+    "startCash": 10000,
+    "testAmount": 1000,
+    "maxOpen": 5,
+    "maxNewPerDay": 1,
+    "cooldownDays": 14,
+    "feePct": 0.1,
+    "slippagePct": 0.1,
+    "atrMult": 2.5,
+    "trailPeriod": 10
+  },
+  "vetoConfig": {
+    "maxFdvToMcap": 5,
+    "minFloat": 0.2,
+    "maxTurnover": 1,
+    "extendedAtrMult": 3,
+    "extended7dPct": 60,
+    "minDepthMultiple": 20
+  },
+  "explainers": {
+    "zcash": {
+      "at": "2026-11-08T00:28:22.916Z",
+      "ai": false,
+      "text": "Zcash is a privacy-focused cryptocurrency that uses trustless zero-knowledge proofs to enable fully encrypted transactions while maintaining blockchain transparency and security. It was the first cryptocurrency to implement zero-knowledge encryption for private peer-to-peer payments, addressing the fundamental privacy gap in traditional cryptocurrencies that expose transaction details publicly. With a fixed supply of 21 million ZEC and a halving schedule similar to Bitcoin, Zcash allows users to prove transactions are valid without revealing sensitive information like wallet balances, transaction amounts, or participant identities, making it suitable for everyday payments, long-term savings, and cross-border money transfers where financial confidentiality matters. The protocol operates on its own blockchain currently using Proof-of-Work consensus, though it's evolving toward Proof-of-Sta",
+      "homepage": "https://z.cash/",
+      "whitepaper": "https://zips.z.cash/protocol/protocol.pdf",
+      "categories": [
+        "Smart Contract Platform",
+        "Privacy Coins",
+        "Layer 1 (L1)",
+        "Zero Knowledge (ZK)",
+        "Proof of Work (PoW)",
+        "Pantera Capital Portfolio",
+        "Made in USA",
+        "Coinbase 50 Index",
+        "Quantum-Resistant",
+        "Privacy"
+      ]
+    },
+    "near": {
+      "at": "2026-11-20T01:09:12.882Z",
+      "ai": false,
+      "text": "NEAR Protocol is the blockchain for AI. A high-performance, AI-native platform built to power the next generation of decentralized applications and intelligent agents. It provides the infrastructure AI needs to transact, operate, and interact across Web2 and Web3. NEAR combines three core elements: User-Owned AI, which ensures agents act in users’ best interests; Intents and Chain Abstraction, which eliminate blockchain complexity for seamless, goal-driven transactions across chains; and a sharded blockchain architecture that delivers the scalability, speed, and low-cost execution needed for real-world AI and Web3 use. This integrated stack makes NEAR the foundation for building secure, user-owned, AI-native applications at internet scale.",
+      "homepage": "https://near.org/",
+      "whitepaper": "https://near.org/papers/the-official-near-white-paper/",
+      "categories": [
+        "Artificial Intelligence (AI)",
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "Near Protocol Ecosystem",
+        "Alleged SEC Securities",
+        "FTX Holdings",
+        "Data Availability",
+        "Coinbase Ventures Portfolio",
+        "Multicoin Capital Portfolio",
+        "Proof of Stake (PoS)",
+        "Alameda Research Portfolio",
+        "DragonFly Capital Portfolio",
+        "Pantera Capital Portfolio",
+        "Andreessen Horowitz (a16z) Portfolio",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "Circle Ventures Portfolio",
+        "GMCI Index",
+        "Made in USA",
+        "Coinbase 50 Index",
+        "Chain Abstraction",
+        "CoinList Launchpad",
+        "Privacy Infrastructure",
+        "Privacy"
+      ]
+    },
+    "solana": {
+      "at": "2026-11-09T00:31:22.874Z",
+      "ai": false,
+      "text": "Solana is a high-performance Layer 1 blockchain designed for mass adoption by providing a fast, secure, and low-cost environment for decentralized applications. It distinguishes itself by scaling globally without the use of complex sharding or multiple layers, instead maintaining a single, unified ledger to avoid liquidity fragmentation. This architecture allows it to process thousands of transactions per second with sub-second finality, often at a cost of less than a penny per transaction. The network operates on a unique hybrid model that combines Proof of Stake with an innovation called Proof of History, which functions as a decentralized clock to timestamp transactions. This system reduces the need for constant node communication, allowing the Sealevel engine to run non-conflicting smart contracts in parallel across multiple CPU cores. Further efficiency is gained through the Gulf St",
+      "homepage": "https://solana.com/",
+      "whitepaper": "https://solana.com/solana-whitepaper.pdf",
+      "categories": [
+        "Smart Contract Platform",
+        "Solana Ecosystem",
+        "Layer 1 (L1)",
+        "FTX Holdings",
+        "Multicoin Capital Portfolio",
+        "Proof of Stake (PoS)",
+        "Alameda Research Portfolio",
+        "Andreessen Horowitz (a16z) Portfolio",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "Delphi Ventures Portfolio",
+        "GMCI Index",
+        "Polychain Capital Portfolio",
+        "Made in USA",
+        "Coinbase 50 Index",
+        "CoinList Launchpad"
+      ]
+    },
+    "quant-network": {
+      "at": "2026-12-05T07:45:48.857Z",
+      "ai": false,
+      "text": "London-based Quant Network is set to revolutionise blockchain technology with the development of their blockchain operating system Overledger. The experienced team are determined to fulfil the original vision of the internet by creating an open trusted network for people, machines, and data to operate securely and safely. Overledger -the first interoperable blockchain operating system that facilitates internet-scale development of decentralised, multi-chain applications. Overledger has the ability to unlock and distribute value and applications across current and future blockchains. It is an agnostic platform that connects the world's networks to blockchains and ensures you're not limited to any single a vendor or technology. Overledger is the only platform that facilitates the development of internet-scales development of decentralised, multi-chain applications.",
+      "homepage": "https://www.quant.network",
+      "whitepaper": "http://files.quant.network/files.quant.network/Quant_Overledger_Whitepaper_v0.1.pdf",
+      "categories": [
+        "Infrastructure",
+        "Ethereum Ecosystem",
+        "Real World Assets (RWA)",
+        "Energi Ecosystem",
+        "Coinbase 50 Index"
+      ]
+    },
+    "just": {
+      "at": "2026-11-08T00:28:22.916Z",
+      "ai": false,
+      "text": "",
+      "homepage": "https://www.just.network/#/",
+      "whitepaper": "https://www.just.network/docs/white_paper_en.pdf",
+      "categories": [
+        "Decentralized Finance (DeFi)",
+        "Tron Ecosystem"
+      ]
+    },
+    "hedera-hashgraph": {
+      "at": "2026-10-01T20:54:09.239Z",
+      "ai": false,
+      "text": "Hedera is a decentralized public network where developers can build secure, fair applications with near real-time consensus. The platform is owned and governed by a council of global innovators including Avery Dennison, Boeing, Deutsche Telekom, DLA Piper, FIS (WorldPay), Google, IBM, LG Electronics, Magalu, Nomura, Swirlds, Tata Communications, University College London (UCL), Wipro, and Zain Group. The Hedera Consensus Service (HCS) acts as a trust layer for any application or permissioned network and allows for the creation of an immutable and verifiable log of messages. Application messages are submitted to the Hedera network for consensus, given a trusted timestamp, and fairly ordered. Use HCS to track assets across a supply chain, create auditable logs of events in an advertising platform, or even use it as a decentralized ordering service.",
+      "homepage": "https://www.hedera.com/",
+      "whitepaper": "https://hedera.com/wp-content/uploads/2025/12/hh_whitepaper.pdf",
+      "categories": [
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "Hedera Ecosystem",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "GMCI Index",
+        "Outlier Ventures Portfolio",
+        "Made in USA",
+        "Directed Acyclic Graph (DAG)"
+      ]
+    },
+    "starknet": {
+      "at": "2026-10-15T09:57:51.019Z",
+      "ai": false,
+      "text": "StarkNet is a permissionless decentralized Layer 2 (L2) validity rollup, built to allow Ethereum to scale via cryptographic protocols called STARKs, without compromising Ethereum’s core principles of decentralization, transparency, inclusivity and security. The StarkNet Token is needed to operate the ecosystem, maintain and secure it, decide on its values and strategic goals, and direct its evolution. This token will be required for (i) governance, (ii) payment of transaction fees on StarkNet, and (iii) participation in StarkNet’s consensus mechanism.",
+      "homepage": "https://starknet.io/",
+      "whitepaper": "https://docs.starknet.io/learn/protocol/intro",
+      "categories": [
+        "Infrastructure",
+        "Smart Contract Platform",
+        "Solana Ecosystem",
+        "Ethereum Ecosystem",
+        "Layer 2 (L2)",
+        "Zero Knowledge (ZK)",
+        "Starknet Ecosystem",
+        "Paradigm Portfolio",
+        "Coinbase Ventures Portfolio",
+        "Rollup",
+        "Multicoin Capital Portfolio",
+        "Bitcoin Sidechains",
+        "SideChain",
+        "Alameda Research Portfolio",
+        "Pantera Capital Portfolio",
+        "GMCI Layer 2 Index",
+        "Consensys Portfolio",
+        "Sequoia Capital Portfolio",
+        "GMCI Index",
+        "Privacy Blockchain",
+        "Polychain Capital Portfolio",
+        "Quantum-Resistant",
+        "Privacy Infrastructure",
+        "Privacy"
+      ]
+    },
+    "tron": {
+      "at": "2026-11-13T06:06:09.646Z",
+      "ai": false,
+      "text": "TRON is a decentralized blockchain-based operating system designed to accelerate the decentralization of the internet and its underlying infrastructure. It serves as a global settlement layer for stablecoins and everyday digital purchases, providing a high-throughput environment to support large-scale decentralized applications. The network is governed by a decentralized autonomous organization (DAO), which allows the community to manage the protocol without a central authority. Its primary value proposition includes a unique resource model that utilizes bandwidth and energy to allow for high transaction volumes without traditional fee spikes. The platform functions as a smart contract platform that enables the creation of decentralized applications and is compatible with the Ethereum Virtual Machine, allowing developers to easily migrate applications. TRON operates using a Delegated Pro",
+      "homepage": "https://tron.network",
+      "whitepaper": "https://tron.network/static/doc/white_paper.pdf",
+      "categories": [
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "Alleged SEC Securities",
+        "FTX Holdings",
+        "DWF Labs Portfolio",
+        "Tron Ecosystem",
+        "Proof of Stake (PoS)",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "GMCI Index",
+        "World Liberty Financial Portfolio",
+        "Made in China"
+      ]
+    },
+    "avalanche-2": {
+      "at": "2026-11-10T00:34:25.644Z",
+      "ai": false,
+      "text": "Avalanche is a high throughput smart contract blockchain&nbsp;platform. Validators secure the network through a proof-of-stake consensus protocol. It is said to be fast, low cost, and environmental friendly.",
+      "homepage": "https://www.avax.network",
+      "whitepaper": "https://cdn.prod.website-files.com/5d80307810123f5ffbb34d6e/6008d7bbf8b10d1eb01e7e16_Avalanche%20Platform%20Whitepaper.pdf",
+      "categories": [
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "Avalanche Ecosystem",
+        "Proof of Stake (PoS)",
+        "DragonFly Capital Portfolio",
+        "DeFiance Capital Portfolio",
+        "Andreessen Horowitz (a16z) Portfolio",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "Galaxy Digital Portfolio",
+        "GMCI Index",
+        "Polychain Capital Portfolio",
+        "World Liberty Financial Portfolio",
+        "Made in USA",
+        "Coinbase 50 Index"
+      ]
+    },
+    "aave": {
+      "at": "2026-11-06T00:22:53.257Z",
+      "ai": false,
+      "text": "Aave is a decentralized money market protocol where users can lend and borrow cryptocurrency across 20 different assets as collateral. The protocol has a native token called AAVE, which is also a governance token that lets the community decide the direction of the protocol in a collective manner. Lenders can&nbsp;earn interest by providing liquidity to the market, while borrowers can borrow by collateralizing their cryptoassets to take out loans from the liquidity pools.",
+      "homepage": "https://aave.com/",
+      "whitepaper": "https://github.com/aave/aave-protocol/blob/master/docs/Aave_Protocol_Whitepaper_v1_0.pdf",
+      "categories": [
+        "Decentralized Finance (DeFi)",
+        "Yield Farming",
+        "BNB Chain Ecosystem",
+        "Lending/Borrowing Protocols",
+        "Solana Ecosystem",
+        "Avalanche Ecosystem",
+        "Polygon Ecosystem",
+        "Near Protocol Ecosystem",
+        "Fantom Ecosystem",
+        "Harmony Ecosystem",
+        "Arbitrum Ecosystem",
+        "Ethereum Ecosystem",
+        "Optimism Ecosystem",
+        "Base Ecosystem",
+        "Index Coop Defi Index",
+        "Stablecoin Issuer",
+        "Energi Ecosystem",
+        "Sora Ecosystem",
+        "Huobi ECO Chain Ecosystem",
+        "GMCI DeFi Index",
+        "Blockchain Capital Portfolio",
+        "GMCI Index",
+        "World Liberty Financial Portfolio",
+        "Coinbase 50 Index",
+        "Hydration Ecosystem",
+        "Governance",
+        "Base Native"
+      ]
+    },
+    "bittensor": {
+      "at": "2026-12-03T02:46:47.209Z",
+      "ai": false,
+      "text": "Bittensor is an open-source protocol that powers a decentralized, blockchain-based machine learning network. Machine learning models train collaboratively and are rewarded in TAO according to the informational value they offer the collective. TAO also grants external access, allowing users to extract information from the network while tuning its activities to their needs. Ultimately, BitTensors vision is to create a pure market for artificial intelligence, an incentivized arena in which consumers and producers of this valuable commodity can interact in a trustless, open and transparent context. Bittensor enables: -A novel, optimized strategy for the development and distribution of artificial intelligence technology by leveraging the possibilities of a distributed ledger. Specifically, its facilitation of open access/ownership, decentralized governance, and the ability to harness globally",
+      "homepage": "https://bittensor.com/",
+      "whitepaper": "https://bittensor.com/whitepaper",
+      "categories": [
+        "Artificial Intelligence (AI)",
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "DePIN",
+        "Bittensor Ecosystem",
+        "Polychain Capital Portfolio"
+      ]
+    },
+    "dogecoin": {
+      "at": "2026-12-01T00:50:50.740Z",
+      "ai": false,
+      "text": "Dogecoin is an open-source digital currency based on the \"Doge\" meme that functions as a peer-to-peer medium for fast payments and digital tipping. Unlike projects backed by corporate entities, its value is driven by a global community, and the project is managed by a decentralized group of volunteers and the non-profit Dogecoin Foundation rather than a formal company. Originally created in 2013 by software engineers Billy Markus and Jackson Palmer as a market parody, the project held no public sale or venture capital rounds. The network operates as a fork of LuckyCoin, which itself was a fork of Litecoin, using a proof of work consensus mechanism. It employs the Scrypt algorithm to ensure the mining process remains fast and efficient, with new blocks processed every 60 seconds. A unique technical feature is its use of merged mining, allowing miners to secure Dogecoin simultaneously with",
+      "homepage": "http://dogecoin.com/",
+      "whitepaper": "https://dogecoin.com/dogepedia/",
+      "categories": [
+        "Smart Contract Platform",
+        "Meme",
+        "Dog-Themed",
+        "Elon Musk-Inspired",
+        "Proof of Work (PoW)",
+        "GMCI Meme Index",
+        "GMCI 30 Index",
+        "GMCI Index",
+        "Coinbase 50 Index",
+        "4chan-Themed"
+      ]
+    },
+    "pepe": {
+      "at": "2026-10-27T05:50:03.525Z",
+      "ai": false,
+      "text": "What is the project about? Pepe is a community based meme token surround the iconic meme Pepe the frog. Pepe aims to leverage the power of such an iconic meme to become the most memeable memecoin in existence. What makes your project unique? Pepe is here to make memecoins great again. Ushering in a new paradigm for memecoins, Pepe represents the memecoin in it's purest simplicity. With zero taxes, liquidity locked forever, and contract immutable, Pepe is for the people, forever. Pepe is about culture, rallying together a community to have fun and enjoy memes, fueled purely by memetic power. History of your project. Pepe was stealth launched on Friday, April 14th, 2023. What’s next for your project? Pepe will focus on developing a tight-knit community around the token and building resources to enrich the communities knowledge and success in crypto through a token gated group, newsletter, ",
+      "homepage": "https://www.pepe.vip/",
+      "whitepaper": null,
+      "categories": [
+        "BNB Chain Ecosystem",
+        "Avalanche Ecosystem",
+        "Meme",
+        "Arbitrum Ecosystem",
+        "Ethereum Ecosystem",
+        "Frog-Themed",
+        "GMCI Meme Index",
+        "GMCI Index",
+        "The Boy’s Club",
+        "4chan-Themed"
+      ]
+    },
+    "ripple": {
+      "at": "2026-11-22T01:00:03.791Z",
+      "ai": false,
+      "text": "XRP is a decentralized digital asset and the native token of the XRP Ledger, a Layer 1 blockchain designed for high-performance global payments. Its primary value proposition is offering a fast, cost-effective alternative to traditional banking systems by enabling near-instant cross-border settlements that finalize in three to five seconds. By serving as a neutral bridge asset between different fiat currencies, it helps financial institutions lower liquidity costs and eliminates the need for pre-funded accounts. The network is unique because it utilizes a federated consensus protocol instead of energy-intensive mining or staking. This system achieves deterministic finality through a Unique Node List of trusted validators who must reach an eighty percent agreement threshold to permanently record transactions. This infrastructure supports a sustained throughput of 1,500 transactions per se",
+      "homepage": "https://ripple.com/currency/",
+      "whitepaper": "https://xrpl.org/docs",
+      "categories": [
+        "Smart Contract Platform",
+        "Layer 1 (L1)",
+        "FTX Holdings",
+        "Pantera Capital Portfolio",
+        "Andreessen Horowitz (a16z) Portfolio",
+        "XRP Ledger Ecosystem",
+        "GMCI 30 Index",
+        "Blockchain Capital Portfolio",
+        "GMCI Index",
+        "Made in USA",
+        "Coinbase 50 Index"
+      ]
+    },
+    "binancecoin": {
+      "at": "2026-10-31T00:05:16.399Z",
+      "ai": false,
+      "text": "BNB is the native utility token of the BNB Chain ecosystem, acting as a multi-chain asset that powers decentralized applications and facilitates value exchange across its network. It serves as the primary asset for paying transaction gas and smart contract deployment fees while providing users with tiered fee discounts on the Binance exchange. The project’s main value proposition lies in its unified multi-chain architecture, which integrates a smart contract platform, a Layer 2 scaling solution, and a decentralized data storage network into a cohesive settlement and data availability layer. The network operates on a Proof of Staked Authority consensus mechanism, utilizing a group of 21 active validators known as the Cabinet to verify transactions and produce blocks every 3 seconds. Validators are elected daily based on the amount of BNB staked or delegated to them, and the system employs",
+      "homepage": "https://www.binance.com?ref=37754157",
+      "whitepaper": "https://github.com/bnb-chain/whitepaper/blob/master/WHITEPAPER.md",
+      "categories": [
+        "Smart Contract Platform",
+        "Exchange-based Tokens",
+        "BNB Chain Ecosystem",
+        "Centralized Exchange (CEX) Token",
+        "Layer 1 (L1)",
+        "Ethereum Ecosystem",
+        "Alleged SEC Securities",
+        "FTX Holdings",
+        "Proof of Stake (PoS)",
+        "GMCI Layer 1 Index",
+        "GMCI 30 Index",
+        "GMCI Index",
+        "Made in China"
+      ]
+    },
+    "midnight-3": {
+      "at": "2026-10-30T00:02:42.593Z",
+      "ai": false,
+      "text": "Midnight is a privacy-first blockchain that blends public verifiability with confidential data handling. You can use Midnight's selective disclosure and ZK proofs to build apps.",
+      "homepage": "https://docs.midnight.network/",
+      "whitepaper": "https://midnight.network/whitepaper",
+      "categories": [
+        "Smart Contract Platform",
+        "BNB Chain Ecosystem",
+        "Layer 1 (L1)",
+        "Cardano Ecosystem",
+        "Zero Knowledge (ZK)",
+        "Privacy Blockchain",
+        "Binance Alpha Spotlight",
+        "Binance Wallet IDO",
+        "Privacy Infrastructure",
+        "Privacy"
+      ]
+    }
+  },
+  "newsUpdatedAt": "2026-12-05T13:46:54.650Z",
+  "newsHealth": [
+    {
+      "name": "CoinDesk",
+      "ok": false,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "Cointelegraph",
+      "ok": true,
+      "items": 30
+    },
+    {
+      "name": "Decrypt",
+      "ok": true,
+      "items": 37
+    },
+    {
+      "name": "The Block",
+      "ok": true,
+      "items": 20
+    },
+    {
+      "name": "Blockworks",
+      "ok": true,
+      "items": 50
+    },
+    {
+      "name": "CryptoSlate",
+      "ok": true,
+      "items": 10
+    }
+  ],
+  "news": [
+    {
+      "title": "Metaplanet could sell thousands of Bitcoin just as it stops letting investors track its wallets",
+      "link": "https://cryptoslate.com/metaplanet-could-sell-thousands-of-bitcoin-just-as-it-stops-letting-investors-track-its-wallets/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T12:00:11.000Z",
+      "summary": "Shareholders now see a company-reported total in place of the wallet addresses they used to check balances on-chain. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "just"
+      ],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-05T12:46:50.231Z"
+    },
+    {
+      "title": "Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
+      "link": "https://cryptoslate.com/bitcoin-drops-below-42000-as-two-days-of-crypto-liquidations-top-7-billion/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T11:00:46.000Z",
+      "summary": "Bitcoin fell below $42,000 on Friday as crypto liquidations topped $7 billion over two days, according to Alphractal’s tally. Data from Alphractal showed that crypto exchanges liquidated more than 832,000 positions on Dec. 3 and 4, as investors rushed to reduce their exposure to digital assets. CoinMarketCap's Crypto Fear & Greed Index sank to a… Read the full story on CryptoSlate Understand the c",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T11:46:45.528Z"
+    },
+    {
+      "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
+      "link": "https://cointelegraph.com/news/bronx-man-charged-with-6m-crypto-theft-in-coinbase-impersonation-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-05T10:23:00.000Z",
+      "summary": "The suspect and his co-conspirators allegedly stole crypto from more than 50 Coinbase customers by impersonating support staff, federal prosecutors said.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T10:46:41.617Z"
+    },
+    {
+      "title": "Bitcoin’s quantum threat could expose a hidden weakness in BlackRock’s $38 billion ETF",
+      "link": "https://cryptoslate.com/bitcoins-quantum-threat-could-expose-a-hidden-weakness-in-blackrocks-38-billion-etf/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T10:10:21.000Z",
+      "summary": "BlackRock’s IBIT finished the Dec. 3 sell-off near its net asset value, while a future security upgrade could test share redemptions and force a choice between competing chains. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "etf",
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-05T10:46:41.617Z"
+    },
+    {
+      "title": "AI spending boom breaks dot-com bubble record with a familiar risk hiding in corporate balance sheets",
+      "link": "https://cryptoslate.com/ai-boom-dot-com-lessons/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T08:40:41.000Z",
+      "summary": "During December 1999, the Federal Reserve Bank of New York pushed roughly $20 billion in physical currency into circulation, setting a single-month record as commercial banks packed their vaults ahead of New Year's weekend. Financial executives feared anxious depositors might rush to withdraw cash because nobody knew for certain whether older banking software, originally coded… Read the full story",
+      "coins": [
+        "cash-4"
+      ],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T08:46:33.188Z"
+    },
+    {
+      "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+      "link": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-05T07:46:00.000Z",
+      "summary": "The company borrowed $450 million through two loans to help retire its outstanding convertible notes, before the financing faced a reported margin call days later.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T08:46:33.188Z"
+    },
+    {
+      "title": "Ethereum’s anti-censorship upgrade loses support from two of its own authors as quantum concerns mount",
+      "link": "https://cryptoslate.com/ethereums-anti-censorship-upgrade-loses-support-from-two-of-its-own-authors-as-quantum-concerns-mount/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T06:30:07.000Z",
+      "summary": "Execution-client representatives backed removing FOCIL from Hegotá, leaving the timing of the inclusion rule up for consensus-layer review. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "launch"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "AI helps doctors detect stage 1 lung cancer missed in a routine chest X-ray report",
+      "link": "https://cryptoslate.com/ai-helps-doctors-detect-stage-1-lung-cancer-missed-in-a-routine-chest-x-ray-report/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T04:50:14.000Z",
+      "summary": "An Ohio trial traced one stage 1 diagnosis from an AI flag through a specialist’s review and follow-up imaging. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "StanChart slashes bitcoin price targets, Metaplanet could sell $320 million of its BTC, and more",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718",
+      "source": "The Block",
+      "published": "2026-12-05T04:31:00.000Z",
+      "summary": "In today's newsletter, Standard Chartered cuts bitcoin price targets through 2030; Metaplanet could sell bitcoin worth over $320 million; and more.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "Bitcoin developers identify three changes needed to enable quantum-resistant transactions",
+      "link": "https://cryptoslate.com/bitcoin-developers-identify-three-changes-needed-to-enable-quantum-resistant-transactions/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T03:30:42.000Z",
+      "summary": "The signers are acting as individuals. Their planned proposals cover a signature scheme, Bitcoin Script rules and at least one new output type. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "How Bitwise plans to handle redemptions with 99.99% of its Solana ETF assets staked",
+      "link": "https://cryptoslate.com/how-bitwise-plans-to-handle-redemptions-with-99-99-of-its-solana-etf-assets-staked/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T02:10:22.000Z",
+      "summary": "BSOL normally settles accepted redemptions in two business days and can seek a third-party SOL swap if unstaking threatens that deadline. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "solana"
+      ],
+      "narratives": [
+        "l1"
+      ],
+      "types": [
+        "etf"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "Bitcoin’s drop forces Trump Media to send $25M to cover Blockchain.com margin call: Reuters",
+      "link": "https://www.theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761",
+      "source": "The Block",
+      "published": "2026-12-05T01:48:30.000Z",
+      "summary": "Trump Media sent $25 million to cover a Blockchain.com margin call on its bitcoin-backed loan, Reuters reported.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "XRP is just 2.2% away from triggering a margin call on a $41.6 million Maple Finance loan",
+      "link": "https://cryptoslate.com/xrp-is-just-2-2-away-from-triggering-a-margin-call-on-a-41-6-million-maple-finance-loan/",
+      "source": "CryptoSlate",
+      "published": "2026-12-05T00:50:11.000Z",
+      "summary": "On the original first due date, Maple’s marks put the tighter loan about a 2.2% XRP decline from its reported trigger if balances stayed fixed. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "ripple",
+        "just",
+        "syrup"
+      ],
+      "narratives": [
+        "bank-rails"
+      ],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "Selling Bitcoin over quantum fears? Check what your bank’s login actually protects",
+      "link": "https://cryptoslate.com/selling-bitcoin-over-quantum-fears-check-what-your-banks-login-actually-protects/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T23:40:30.000Z",
+      "summary": "A December scan found hybrid key exchange on 52 of 97 retail banking login hosts, a connection upgrade that serves a different purpose from Bitcoin’s spending signatures. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-05T07:45:48.857Z"
+    },
+    {
+      "title": "Twenty One Capital leapfrogs Metaplanet as second-largest bitcoin treasury as BTC sinks to $48,000",
+      "link": "https://www.theblock.co/news/business/2026-12-04-twenty-one-capital-leapfrogs-metaplanet-second-largest-bitcoin-treasury-btc-sinks-48000-450750",
+      "source": "The Block",
+      "published": "2026-12-04T22:50:41.000Z",
+      "summary": "Twenty One has acquired 521.14 BTC across four purchases since mid-November.",
+      "coins": [
+        "four"
+      ],
+      "narratives": [],
+      "types": [
+        "funding"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T23:34:46.189Z"
+    },
+    {
+      "title": "Hyperliquid says its blockchain architecture could make quantum security migration easier",
+      "link": "https://cryptoslate.com/hyperliquid-says-its-blockchain-architecture-could-make-quantum-security-migration-easier/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T22:50:36.000Z",
+      "summary": "Testnet and mainnet releases would follow on dates the project has yet to announce. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "hyperliquid"
+      ],
+      "narratives": [
+        "perp-defi",
+        "l1"
+      ],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T23:34:46.189Z"
+    },
+    {
+      "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
+      "link": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T22:46:06.000Z",
+      "summary": "Buying back discounted shares could leave Metaplanet with fewer coins in its treasury but more Bitcoin behind each remaining share.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T23:34:46.189Z"
+    },
+    {
+      "title": "Strategy’s MSTR stock continues fall as unrealized bitcoin losses near $23 billion",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739",
+      "source": "The Block",
+      "published": "2026-12-04T22:13:31.000Z",
+      "summary": "Strategy shares (MSTR) closed at $64.40 on Friday, down nearly 20% this week, as bitcoin fell below $49,000.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T22:31:29.738Z"
+    },
+    {
+      "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
+      "link": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
+      "source": "Decrypt",
+      "published": "2026-12-04T22:06:02.000Z",
+      "summary": "The Bitcoin index specified in Trump Media’s loan agreement fell below an independently estimated liquidation range.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "hack",
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T22:31:29.738Z"
+    },
+    {
+      "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
+      "link": "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T21:48:33.000Z",
+      "summary": "The US Treasury’s order restricting transfers involving MEXC will now take effect on Jan. 9, 2027, with all other provisions remaining unchanged.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T22:31:29.738Z"
+    },
+    {
+      "title": "Wall Street giant Fidelity files for NEAR and Hyperliquid ETFs",
+      "link": "https://www.theblock.co/news/regulation/2026-12-04-wall-street-giant-fidelity-files-for-near-and-hyperliquid-etfs-450740",
+      "source": "The Block",
+      "published": "2026-12-04T21:46:45.000Z",
+      "summary": "Fidelity has filed for two new exchange-traded funds with the SEC — one tracking NEAR and the other tracking Hyperliquid.",
+      "coins": [
+        "hyperliquid"
+      ],
+      "narratives": [
+        "perp-defi"
+      ],
+      "types": [
+        "etf"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T22:31:29.738Z"
+    },
+    {
+      "title": "Uber now offers two driverless robotaxi fleets in Las Vegas without charging riders extra",
+      "link": "https://cryptoslate.com/uber-now-offers-two-driverless-robotaxi-fleets-in-las-vegas-without-charging-riders-extra/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T21:40:36.000Z",
+      "summary": "Motional removed the onboard safety driver from its Uber rides, joining Zoox as a second fleet available for eligible trips. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T22:31:29.738Z"
+    },
+    {
+      "title": "Binance warns Chrome flaw could expose Android users’ saved passwords",
+      "link": "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T21:18:52.000Z",
+      "summary": "Binance urged Android users to update their software, warning that opening a malicious webpage could trigger a Chrome flaw unrelated to its systems.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T21:31:24.977Z"
+    },
+    {
+      "title": "CFTC Draws the Line on Sports Betting Contracts in New Prediction-Market Rule",
+      "link": "https://decrypt.co/384615/cftc-draws-line-sports-betting-contracts-prediction-market-rule",
+      "source": "Decrypt",
+      "published": "2026-12-04T21:05:03.000Z",
+      "summary": "The final rule greenlights bets on game outcomes, scores and season stats as \"unlikely\" to violate its public-interest standard, while flagging player-injury, officiating, in-game prop and youth-sports contracts as likely barred.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "regulation"
+      ],
+      "grade": "B",
+      "firstSeen": "2026-12-04T21:31:24.977Z"
+    },
+    {
+      "title": "‘Memecoins had to walk’ so tokenized RWAs could run: Solana exec",
+      "link": "https://cointelegraph.com/interview/memecoins-had-to-walk-so-tokenized-rwas-could-run-solana-exec?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T20:39:45.000Z",
+      "summary": "Memecoin trading proved Solana could support institutional-scale activity, helping attract financial firms, says the Solana Foundation’s Nick Ducoff.",
+      "coins": [
+        "solana"
+      ],
+      "narratives": [
+        "rwa",
+        "l1",
+        "memes"
+      ],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T21:31:24.977Z"
+    },
+    {
+      "title": "Democrats push to block World Liberty Financial bank charter after crypto turmoil",
+      "link": "https://www.theblock.co/news/regulation/2026-12-04-democrats-push-to-block-world-liberty-financial-bank-charter-after-crypto-turmoil-450714",
+      "source": "The Block",
+      "published": "2026-12-04T20:37:43.000Z",
+      "summary": "Democrats are urging the Trump administration’s top banking regulator to consider revoking World Liberty Financial’s bank charter.",
+      "coins": [
+        "world-liberty-financial"
+      ],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T21:31:24.977Z"
+    },
+    {
+      "title": "Michael Saylor wants Bitcoin to permanently freeze lost coins in quantum security upgrade",
+      "link": "https://cryptoslate.com/michael-saylor-wants-bitcoin-to-permanently-freeze-lost-coins-in-quantum-security-upgrade/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T20:30:40.000Z",
+      "summary": "His Dec. 4 post also puts owners’ spending access at the center of a quantum transition and leaves open what Bitcoin would accept as proof. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "launch"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T21:31:24.977Z"
+    },
+    {
+      "title": "Bitcoin exchange inflows reach highest level since FTX collapse",
+      "link": "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T20:15:03.000Z",
+      "summary": "Bitcoin fell below $50,000 as exchange inflows surged and investors recorded $4 billion in losses amid quantum security fears.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "Cathie Wood’s ARK Buys $37 Million in Crypto Stocks, Bitcoin ETF as Market Crashes",
+      "link": "https://decrypt.co/384602/cathie-woods-ark-buys-37-million-crypto-stocks-bitcoin-etf",
+      "source": "Decrypt",
+      "published": "2026-12-04T20:06:06.000Z",
+      "summary": "ARK Invest increased its exposure to Coinbase, Circle, and Bitcoin as fears over advances in cryptography sent crypto markets tumbling and developers accelerated plans for a quantum-resistant upgrade.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "etf"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "Bitcoin breaks below $50,000 for the first time since 2024 after record $4 billion capitulation",
+      "link": "https://cryptoslate.com/bitcoin-breaks-below-50000-for-the-first-time-since-2024-after-record-4-billion-capitulation/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T20:00:48.000Z",
+      "summary": "Bitcoin fell below $50,000 on Dec. 4 for the first time since Aug. 5, 2024, extending a bear market that has lasted longer than several of its predecessors and had a shallower drawdown. On Dec. 3, Glassnode recorded the largest capitulation day in Bitcoin's history, with $4 billion in realized losses, compared with the $3.2… Read the full story on CryptoSlate Understand the crypto stories that mat",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "Token Terminal to acquire Artemis’ crypto data business",
+      "link": "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T19:52:10.000Z",
+      "summary": "Artemis will focus on AI-powered investment research across asset classes, with its crypto data customers moving to Token Terminal.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "Why stealing Satoshi’s 1.1 million Bitcoin could require cracking 22,000 separate keys",
+      "link": "https://cryptoslate.com/why-stealing-satoshis-1-1-million-bitcoin-could-require-cracking-22000-separate-keys/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T19:50:56.000Z",
+      "summary": "A Lightning Labs engineer’s one-key-a-day scenario illustrates how a slow quantum computer could threaten individual rewards long before a mass sweep. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "AI threat is ‘equally, if not more worrisome’ than quantum threat, Aptos CEO says",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-ai-threat-equally-if-not-more-worrisome-than-quantum-threat-aptos-ceo-says-450668",
+      "source": "The Block",
+      "published": "2026-12-04T19:40:40.000Z",
+      "summary": "Crypto executives pushed back on quantum 'fearmongering' while urging faster security upgrades.",
+      "coins": [
+        "aptos"
+      ],
+      "narratives": [
+        "l1"
+      ],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T20:31:20.554Z"
+    },
+    {
+      "title": "Elon Musk says your Bitcoin is safe but developers are rushing to strengthen its defenses",
+      "link": "https://cryptoslate.com/elon-musk-says-your-bitcoin-is-safe-but-developers-are-rushing-to-strengthen-its-defenses/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T19:20:15.000Z",
+      "summary": "Musk said AI advances posed no immediate risk to bank accounts or cryptocurrency as Cloudflare and Bitcoin contributors accelerated upgrade plans. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T19:31:15.920Z"
+    },
+    {
+      "title": "Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679",
+      "source": "The Block",
+      "published": "2026-12-04T19:15:59.000Z",
+      "summary": "Bitcoin fell below $49,000 for the first time since February 2024, hitting $48,900 as quantum fears, $970 million in liquidations.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T19:31:15.920Z"
+    },
+    {
+      "title": "Bitcoin Crashes Below $50K as Crypto Fear Hits Record Low: What's Next?",
+      "link": "https://decrypt.co/384578/bitcoin-price-crashes-below-50k-crypto-fear-hits-record-low",
+      "source": "Decrypt",
+      "published": "2026-12-04T18:44:59.000Z",
+      "summary": "Bitcoin has lost more than 60% of its value since its all-time high, as cryptographic security fears and deteriorating macroeconomic conditions deepen an already brutal crypto winter.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T19:31:15.920Z"
+    },
+    {
+      "title": "Standard Chartered halves bitcoin price targets through 2030 on AI and quantum risks",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663",
+      "source": "The Block",
+      "published": "2026-12-04T18:22:11.000Z",
+      "summary": "Standard Chartered has halved its bitcoin price forecasts for 2027 through 2030, citing advances in AI and quantum computing.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T18:31:11.217Z"
+    },
+    {
+      "title": "Elon Musk Says Bitcoin Faces 'No Immediate Risk' From AI as Crypto Security Fears Mount",
+      "link": "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears",
+      "source": "Decrypt",
+      "published": "2026-12-04T18:15:47.000Z",
+      "summary": "Tesla CEO Elon Musk defended Bitcoin’s long-term prospects after warnings about AI’s ability to compromise cryptography sent the cryptocurrency market tumbling to its lowest levels in more than two years.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T18:31:11.217Z"
+    },
+    {
+      "title": "CFTC wants Bitcoin derivatives traders to use brokers even when they fully fund their own trades",
+      "link": "https://cryptoslate.com/cftc-wants-bitcoin-derivatives-traders-to-use-brokers-even-when-they-fully-fund-their-own-trades/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T18:00:01.000Z",
+      "summary": "Under the Dec. 3 proposal, a registered intermediary would handle customer checks and orders, with collateral held by the clearinghouse or its custodian. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "regulation"
+      ],
+      "grade": "B",
+      "firstSeen": "2026-12-04T18:31:11.217Z"
+    },
+    {
+      "title": "CFTC sets out public-interest test for prediction markets",
+      "link": "https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T17:48:49.000Z",
+      "summary": "The rule comes as the US Senate advances nominees who would restore bipartisan representation at both the SEC and CFTC.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "regulation"
+      ],
+      "grade": "B",
+      "firstSeen": "2026-12-04T18:31:11.217Z"
+    },
+    {
+      "title": "Mark Cuban Turns Bearish on Bitcoin, But Holds Millions 'Just in Case'",
+      "link": "https://decrypt.co/384571/mark-cuban-bearish-bitcoin-holds-millions-just-in-case",
+      "source": "Decrypt",
+      "published": "2026-12-04T17:36:03.000Z",
+      "summary": "The billionaire investor says crypto never delivered the apps he expected, but he's keeping a smaller stake in case he's wrong.",
+      "coins": [
+        "just"
+      ],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T18:31:11.217Z"
+    },
+    {
+      "title": "US economy loses 6,000 jobs in November ahead of Fed rate decision",
+      "link": "https://cointelegraph.com/news/us-economy-loses-6000-jobs-november-fed-rate-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T17:18:57.000Z",
+      "summary": "The US economy lost 6,000 jobs in November, but traders still expect the Federal Reserve to raise interest rates next week as inflation remains high.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T17:31:04.755Z"
+    },
+    {
+      "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
+      "link": "https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T17:02:57.000Z",
+      "summary": "Bitcoin avoided further downside at Friday’s Wall Street open as stocks fell on fresh concerns over Nvidia and OpenAI.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T17:31:04.755Z"
+    },
+    {
+      "title": "Google to Block Certain Elliptic Curve Cryptography Certificates: What It Means for Bitcoin",
+      "link": "https://decrypt.co/384555/google-block-elliptic-curve-cryptography-what-means-bitcoin",
+      "source": "Decrypt",
+      "published": "2026-12-04T16:57:10.000Z",
+      "summary": "Google plans to stop trusting certain digital certificates in March as quantum fears rattle crypto markets. Bitcoin uses a different mathematical curve with the same underlying digital signature algorithm.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T17:31:04.755Z"
+    },
+    {
+      "title": "Bitcoin fear sinks to near-record lows but history shows buying the panic could backfire",
+      "link": "https://cryptoslate.com/bitcoin-fear-sinks-to-near-record-lows-but-history-shows-buying-the-panic-could-backfire/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T16:50:32.000Z",
+      "summary": "Alternative.me’s index fell from 13 after Bitcoin slipped below $53,000, marking 22 straight days of Extreme Fear. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T17:31:04.755Z"
+    },
+    {
+      "title": "CFTC moves to cement sports betting oversight with public interest rule",
+      "link": "https://www.theblock.co/news/regulation/2026-12-04-cftc-moves-to-cement-sports-betting-oversight-with-public-interest-rule-450651",
+      "source": "The Block",
+      "published": "2026-12-04T16:49:11.000Z",
+      "summary": "The CFTC said it approved the rule, first proposed in June, which will limit contracts related to terrorism, assassination, war, and gaming.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "regulation"
+      ],
+      "grade": "B",
+      "firstSeen": "2026-12-04T17:31:04.755Z"
+    },
+    {
+      "title": "F2Pool cofounder backs post-quantum bitcoin upgrade as developers target January proposals",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176",
+      "source": "The Block",
+      "published": "2026-12-04T16:28:51.000Z",
+      "summary": "Bitcoin's push toward quantum-resistant cryptography is gaining support from miners and developers.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "launch"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "‘Big comms failure’: EthLabs researchers say opaque quantum warnings would never fly on Ethereum",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-ethlabs-opaque-quantum-warnings-comms-failure-450629",
+      "source": "The Block",
+      "published": "2026-12-04T16:16:47.000Z",
+      "summary": "EthLabs researchers said Ethereum has been preparing for post-quantum readiness for years and described the current period as its moment.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "Espresso clocks 17-second average in quantum-resistant Bitcoin test",
+      "link": "https://cointelegraph.com/news/espresso-clocks-average-quantum-resistant-bitcoin-test?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T16:00:00.000Z",
+      "summary": "Across five MacBook Pro tests, Espresso timed only the puzzle-solving step for spending protected Bitcoin, excluding final signing and confirmation.",
+      "coins": [
+        "espresso"
+      ],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "Espresso reveals ‘quantum-safe’ Bitcoin method behind unusual mainnet transaction",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-espresso-reveals-quantum-safe-bitcoin-method-behind-unusual-mainnet-transaction-450625",
+      "source": "The Block",
+      "published": "2026-12-04T16:00:00.000Z",
+      "summary": "Espresso Systems said it sent the quantum-safe Bitcoin transaction that developer Mononaut spotted in the mempool this week.",
+      "coins": [
+        "espresso"
+      ],
+      "narratives": [
+        "l1"
+      ],
+      "types": [
+        "launch"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks",
+      "link": "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks",
+      "source": "Decrypt",
+      "published": "2026-12-04T15:45:42.000Z",
+      "summary": "The bank now sees Bitcoin ending 2026 at $60,000, as holders lock in what Glassnode called \"the largest capitulation day ever.\"",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "Hyperliquid Policy Center files second brief backing CFTC in CME perpetual futures fight",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-hyperliquid-policy-center-second-amicus-brief-cftc-cme-perpetual-futures-450181",
+      "source": "The Block",
+      "published": "2026-12-04T15:41:36.000Z",
+      "summary": "The Hyperliquid Policy Center argues perpetuals are futures, not swaps, in the CFTC's court fight with CME Group.",
+      "coins": [
+        "hyperliquid"
+      ],
+      "narratives": [
+        "perp-defi"
+      ],
+      "types": [
+        "regulation"
+      ],
+      "grade": "B",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "Bitcoin ETF investors are sitting on $28 billion in losses as the exodus spreads beyond BlackRock",
+      "link": "https://cryptoslate.com/bitcoin-etf-investors-are-sitting-on-28-billion-in-losses-as-the-exodus-spreads-beyond-blackrock/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T15:30:02.000Z",
+      "summary": "U.S. spot Bitcoin ETFs posted $715.6 million in net outflows Thursday, setting up a test of whether any post-payroll rebound draws inflows across issuers. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "etf"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T16:30:59.431Z"
+    },
+    {
+      "title": "AI researchers just found a way around one of the hidden costs of building smarter agents",
+      "link": "https://cryptoslate.com/ai2s-research-agents-scored-higher-on-live-web-tests-after-training-on-saved-pages/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T14:20:40.000Z",
+      "summary": "Agents trained on stored pages slightly outscored their live-trained peers in three tests that used live search. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "just"
+      ],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T14:30:30.047Z"
+    },
+    {
+      "title": "Ripple CEO says firm ‘moving faster’ to make XRP ‘quantum-safe’ as crypto scrambles to upgrade security",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165",
+      "source": "The Block",
+      "published": "2026-12-04T13:59:19.000Z",
+      "summary": "Ripple is bringing forward its quantum security plans as blockchains and exchanges prepare to replace some cryptographic systems.",
+      "coins": [
+        "ripple"
+      ],
+      "narratives": [
+        "bank-rails",
+        "rwa"
+      ],
+      "types": [
+        "launch"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T14:30:30.047Z"
+    },
+    {
+      "title": "Hyperliquid’s post-quantum technical proposal expected in Q1 2027",
+      "link": "https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T13:49:00.000Z",
+      "summary": "Hyperliquid is the latest crypto protocol to accelerate its post-quantum security shift after warnings from US security agencies about AI’s emerging threat to encryption systems.",
+      "coins": [
+        "hyperliquid"
+      ],
+      "narratives": [
+        "perp-defi"
+      ],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T14:30:30.047Z"
+    },
+    {
+      "title": "Bitcoin mining revenue fell short of the Antminer S21’s power bill at 6 cents per kWh",
+      "link": "https://cryptoslate.com/bitcoin-mining-revenue-fell-short-of-the-antminer-s21s-power-bill-at-6-cents-per-kwh/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T13:20:23.000Z",
+      "summary": "The Dec. 4 hashprice snapshot puts the standard Antminer about 45 cents a day below its electricity bill, while the S21 XP can still cover power. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T13:30:25.742Z"
+    },
+    {
+      "title": "Morning Minute: Bitcoin Core Developers Promise Quantum Proposals by End of January",
+      "link": "https://decrypt.co/384548/morning-minute-bitcoin-core-developers-promise-quantum-proposals-by-end-of-january",
+      "source": "Decrypt",
+      "published": "2026-12-04T13:17:47.000Z",
+      "summary": "The NSA forced Bitcoin core devs' hands, now moving up their post quantum timeline; plus Vitalik, Justin Drake and Brian Armstrong weigh in.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T13:30:25.742Z"
+    },
+    {
+      "title": "BlackRock says L2 fee sharing may improve Ether value accrual",
+      "link": "https://cointelegraph.com/news/blackrock-l2-fee-sharing-improve-ether-value-accrual?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T13:01:00.000Z",
+      "summary": "BlackRock said redirecting some L2 fees would strengthen ETH value accrual for token holders, arguing that expanding blob capacity would not necessarily mean higher fees paid to the Ethereum mainnet.",
+      "coins": [],
+      "narratives": [
+        "l1"
+      ],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T13:30:25.742Z"
+    },
+    {
+      "title": "Elon Musk says bitcoin’s future is ‘good,’ sees ‘no immediate risk’ to crypto from AI",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-04-elon-musk-says-bitcoins-future-is-good-sees-no-immediate-risk-to-crypto-from-ai-450156",
+      "source": "The Block",
+      "published": "2026-12-04T12:39:57.000Z",
+      "summary": "Elon Musk praised bitcoin's \"excellent design\" at Tesla's annual meeting, saying his guess was that its long-term future was \"good.\"",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T13:30:25.742Z"
+    },
+    {
+      "title": "Gemini eyes switch to Amazon after Cloudflare CEO’s crypto warning",
+      "link": "https://cointelegraph.com/news/gemini-weighs-shift-cloudflare-quantum-security-controversy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T12:38:40.000Z",
+      "summary": "Cameron Winklevoss questioned Matthew Prince’s judgment over his warning about the cryptography Bitcoin wallets use to sign transactions.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T13:30:25.742Z"
+    },
+    {
+      "title": "Metaplanet Could Sell 15% of Its Bitcoin, Ditches 100,000 BTC Target",
+      "link": "https://decrypt.co/384545/metaplanet-could-sell-15-of-its-bitcoin-ditches-100000-btc-target",
+      "source": "Decrypt",
+      "published": "2026-12-04T12:27:35.000Z",
+      "summary": "The Tokyo-listed Bitcoin treasury firm says it may sell part of its stack to fund share buybacks, as Bitcoin slumps to two-year lows.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T12:30:19.384Z"
+    },
+    {
+      "title": "Bitcoin’s latest crash may not have flushed out as much speculative positioning as investors think",
+      "link": "https://cryptoslate.com/bitcoins-latest-crash-may-not-have-flushed-out-as-much-speculative-positioning-as-investors-think/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T12:20:42.000Z",
+      "summary": "A cheaper bitcoin cut the dollar value of open positions, while Binance and Bybit recorded rising exposure in their linear perpetuals. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T12:30:19.384Z"
+    },
+    {
+      "title": "Bitcoin ETFs shed $716 million as volume spikes amid ‘largest capitulation day ever’",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147",
+      "source": "The Block",
+      "published": "2026-12-04T11:31:59.000Z",
+      "summary": "The bitcoin ETFs witnessed one of the highest trading days in their history, generating over $10 billion in volume.",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "etf"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T12:30:19.384Z"
+    },
+    {
+      "title": "Bitcoin investors just realized their biggest losses ever and Friday’s jobs report could make things worse",
+      "link": "https://cryptoslate.com/bitcoin-investors-just-realized-their-biggest-losses-ever-and-fridays-jobs-report-could-make-things-worse/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T11:00:31.000Z",
+      "summary": "The 8:30 a.m. ET jobs report will test market expectations for a further Federal Reserve rate hike in January. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "just"
+      ],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T11:30:15.004Z"
+    },
+    {
+      "title": "Bitcoin price tags $50K as developers pledge January quantum ‘proposals’",
+      "link": "https://cointelegraph.com/markets/bitcoin-price-developers-pledge-january-quantum-proposals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T10:54:21.000Z",
+      "summary": "Bitcoin fell to $50,000 for the first time since August 2024 while onchain realized losses set all-time highs on Thursday.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T11:30:15.004Z"
+    },
+    {
+      "title": "Ark sells $21.7 million in Cloudflare shares, buys $13 million each in Coinbase and Circle",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-ark-sells-21-7-million-in-cloudflare-shares-buys-13-million-each-in-coinbase-and-circle-450140",
+      "source": "The Block",
+      "published": "2026-12-04T10:52:21.000Z",
+      "summary": "Ark added Coinbase and Circle shares while trimming Cloudflare after post-quantum warnings rattled crypto and tech markets.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T11:30:15.004Z"
+    },
+    {
+      "title": "'What Was the First Clue, Sherlock?': Senators Grill Jensen Huang Over China Chips",
+      "link": "https://decrypt.co/384542/what-was-the-first-clue-sherlock-senators-grill-jensen-huang-over-china-chips",
+      "source": "Decrypt",
+      "published": "2026-12-04T10:36:15.000Z",
+      "summary": "Nvidia's CEO conceded chips were being smuggled into China, as Elizabeth Warren accused him of lying to Congress and Trump hedged his support.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T11:30:15.004Z"
+    },
+    {
+      "title": "Wall Street could pocket millions from an SEC rule change without giving investors a better deal",
+      "link": "https://cryptoslate.com/wall-street-could-pocket-millions-from-an-sec-rule-change-without-giving-investors-a-better-deal/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T09:50:27.000Z",
+      "summary": "The SEC expects little change in average retail execution and says some larger orders could get worse prices if wholesalers stop matching protected quotes. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "regulation",
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T10:30:10.909Z"
+    },
+    {
+      "title": "Hardware wallet implants may share a source, Mark Karpelès says",
+      "link": "https://cointelegraph.com/news/hardware-wallet-implants-source-mark-karpeles?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T09:40:24.000Z",
+      "summary": "Three implant variants share elements that could point to the same attacker or related parties, former Mt. Gox CEO Mark Karpelès said.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T10:30:10.909Z"
+    },
+    {
+      "title": "Jupiter users could see valid swap prices on Solana and still be unable to complete their trades",
+      "link": "https://cryptoslate.com/jupiter-users-could-see-valid-swap-prices-on-solana-and-still-be-unable-to-complete-their-trades/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T08:30:04.000Z",
+      "summary": "Even when an app can accept v1, Jupiter still returns v0 for sponsored swaps and orders won by routers other than Metis. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "solana"
+      ],
+      "narratives": [
+        "l1"
+      ],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T09:30:06.633Z"
+    },
+    {
+      "title": "Metaplanet drops 100K Bitcoin target, may sell about 15% of holdings",
+      "link": "https://cointelegraph.com/news/metaplanet-withdraws-bitcoin-accumulation-target-btc-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T07:52:32.000Z",
+      "summary": "Metaplanet still aims to hold 210,000 Bitcoin but removed its 2027 deadline and could use proceeds from Bitcoin sales to buy back shares.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "Metaplanet opens door to sell 15% of bitcoin holdings, scraps year-end 100,000 BTC target",
+      "link": "https://www.theblock.co/news/markets/2026-12-04-metaplanet-to-sell-15-of-bitcoin-450130",
+      "source": "The Block",
+      "published": "2026-12-04T07:25:25.000Z",
+      "summary": "Metaplanet withdrew its target of holding 100,000 BTC by the end of 2026 and the 2027 timeline for accumulating 210,000 BTC.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "Ethereum’s next post-quantum test puts 65,536 validators on the clock",
+      "link": "https://cointelegraph.com/news/ethereums-next-post-quantum-test-validators-clock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T07:17:55.000Z",
+      "summary": "Developers aim to launch the test Tuesday across 182 nodes to see how quickly the network can process votes signed with quantum-resistant keys.",
+      "coins": [],
+      "narratives": [
+        "l1"
+      ],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "Zcash’s grants program could survive another seven years after losing nearly $44 million from its treasury",
+      "link": "https://cryptoslate.com/zcashs-grants-program-could-survive-another-seven-years-after-losing-nearly-44-million-from-its-treasury/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T07:10:15.000Z",
+      "summary": "The remaining grants treasury could cover 5.7 to 7.4 years at the Dec. 2 ZEC price and two historical spending rates. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "zcash"
+      ],
+      "narratives": [
+        "privacy"
+      ],
+      "types": [
+        "funding",
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "JPMorgan sees bitcoin short covering, crypto leaders address post-quantum fears, and more",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-04-jpmorgan-bitcoin-short-covering-crypto-leaders-address-post-quantum-fears-more-news-449758",
+      "source": "The Block",
+      "published": "2026-12-04T06:00:00.000Z",
+      "summary": "In today's newsletter, JPMorgan sees bitcoin short covering after 'extreme' bearish positioning; crypto leaders address post-quantum fears; and more.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "Satoshi-era Bitcoin awakenings hit 2.9K BTC amid ‘cryptographic war mode’",
+      "link": "https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "published": "2026-12-04T04:52:59.000Z",
+      "summary": "Chainalysis says the transfers represent the largest movement of pre-2011 Bitcoin in at least two years.",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "Bitcoin miners could get cheaper access to the US power grid by agreeing to shut down when needed",
+      "link": "https://cryptoslate.com/bitcoin-miners-could-get-cheaper-access-to-the-us-power-grid-by-agreeing-to-shut-down-when-needed/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T04:30:36.000Z",
+      "summary": "The bill would charge eligible customers for existing and assessed added transmission costs, with lower charges when mine operators choose interruptible service. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [
+        "opinion"
+      ],
+      "grade": "C",
+      "firstSeen": "2026-12-04T08:30:02.485Z"
+    },
+    {
+      "title": "South Korea delays its 22% crypto tax until 2029 but transaction reporting starts in 2027",
+      "link": "https://cryptoslate.com/south-korea-delays-its-22-crypto-tax-until-2029-but-transaction-reporting-starts-in-2027/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T02:10:59.000Z",
+      "summary": "Covered providers would submit pseudonymized 2027 and 2028 transaction records, while residents could claim qualifying losses incurred from 2029. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [],
+      "narratives": [],
+      "types": [],
+      "grade": "B",
+      "firstSeen": "2026-12-04T02:15:48.043Z"
+    },
+    {
+      "title": "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers",
+      "link": "https://cryptoslate.com/apechain-remains-halted-nearly-24-hours-after-exploit-as-kucoin-suspends-apecoin-transfers/",
+      "source": "CryptoSlate",
+      "published": "2026-12-04T01:20:00.000Z",
+      "summary": "Fresh blocks would show ApeChain processing transactions again, while moving APE through KuCoin depends on its Ethereum or KCC route reopening. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "coins": [
+        "kucoin-shares",
+        "apecoin"
+      ],
+      "narratives": [],
+      "types": [
+        "hack"
+      ],
+      "grade": "A",
+      "firstSeen": "2026-12-04T02:15:48.043Z"
+    }
+  ],
+  "publish": {
+    "ok": true,
+    "at": "2026-12-05T12:46:50.231Z"
+  }
+}
