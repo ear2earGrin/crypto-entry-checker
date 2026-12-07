@@ -5,47 +5,63 @@ import { runStrategyDay } from "./strategies.js";
  * Runs one UTC day for every robot on every coin.
  *   data:        { [symbol]: { bars, prevBars, daily } }
  *   startEquity: { [strategyId]: account value at the start of the day }
+ *   carry:       { [strategyId]: positions still open from earlier days } (managed robots)
  * Every coin is sized off the start-of-day account, so the order the coins
- * are processed in can't change the result.
+ * are processed in can't change the result. Accounts are valued at market:
+ *   end = start + cash realized today + open positions at the close − their value carried in.
+ * On a final day, `open` holds what carries into the next day.
  */
-export function simulateDay({ dayKey, data, startEquity, final, acct = ACCOUNT, strategies = STRATEGIES }) {
+export function simulateDay({ dayKey, data, startEquity, carry = {}, final, acct = ACCOUNT, strategies = STRATEGIES }) {
   const out = {};
   for (const s of strategies) {
     const equity = startEquity[s.id];
     const trades = [];
     const open = [];
     const notes = {};
+    let realized = 0;
+    let markStart = 0;
+    let markEnd = 0;
     for (const symbol of Object.keys(data)) {
       const d = data[symbol];
-      const r = runStrategyDay(s, { symbol, dayKey, bars: d.bars, prevBars: d.prevBars, daily: d.daily, final, equity, acct });
+      const legs = (carry[s.id] || []).filter((l) => l.symbol === symbol);
+      const r = runStrategyDay(s, { symbol, dayKey, bars: d.bars, prevBars: d.prevBars, daily: d.daily, final, equity, acct, carry: legs });
       trades.push(...r.trades);
       open.push(...r.open);
       if (r.note) notes[symbol] = r.note;
+      realized += r.realized ?? r.trades.reduce((x, t) => x + t.pnl, 0);
+      markStart += r.markStart ?? 0;
+      markEnd += r.markEnd ?? r.open.reduce((x, t) => x + t.pnl, 0);
     }
     trades.sort((a, b) => a.entryTime - b.entryTime);
-    const pnl = trades.reduce((s, t) => s + t.pnl, 0);
-    const unrealized = open.reduce((s, t) => s + t.pnl, 0);
-    out[s.id] = { startEquity: equity, endEquity: equity + pnl, pnl, unrealized, trades, open, notes };
+    out[s.id] = {
+      startEquity: equity, endEquity: equity + realized + markEnd - markStart,
+      pnl: realized, unrealized: markEnd - markStart, trades, open, notes,
+    };
   }
   return out;
 }
 
 /**
- * Replays a run of days in order, carrying each robot's account forward.
- * getDayData(dayKey) → { [symbol]: { bars, prevBars, daily } } (complete days).
- * Returns { days: [{ dayKey, results }], equity }.
+ * Replays a run of days in order, carrying each robot's account and open
+ * positions forward. getDayData(dayKey) → { [symbol]: { bars, prevBars, daily } }.
+ * Returns { days: [{ dayKey, results }], equity, carry }.
  */
-export async function replayDays({ dayKeys, getDayData, startEquity, acct = ACCOUNT, strategies = STRATEGIES, onDay }) {
+export async function replayDays({ dayKeys, getDayData, startEquity, startCarry = {}, acct = ACCOUNT, strategies = STRATEGIES, onDay }) {
   const equity = { ...startEquity };
+  let carry = { ...startCarry };
   const days = [];
   for (const dayKey of dayKeys) {
     const data = await getDayData(dayKey);
-    const results = simulateDay({ dayKey, data, startEquity: equity, final: true, acct, strategies });
-    for (const s of strategies) equity[s.id] = results[s.id].endEquity;
+    const results = simulateDay({ dayKey, data, startEquity: equity, carry, final: true, acct, strategies });
+    carry = {};
+    for (const s of strategies) {
+      equity[s.id] = results[s.id].endEquity;
+      carry[s.id] = results[s.id].open;
+    }
     days.push({ dayKey, results });
     if (onDay) await onDay(dayKey, results);
   }
-  return { days, equity };
+  return { days, equity, carry };
 }
 
 /** Scorecard for one robot from its trades and its end-of-day equity curve. */

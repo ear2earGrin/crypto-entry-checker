@@ -162,15 +162,25 @@ const btcCloseOn = (source, dayKey) => dailyFromBars(source.day("BTC", dayKey))?
 // ---------- compact storage ----------
 
 function slimTrade(t) {
-  return {
-    strategy: t.strategy, symbol: t.symbol, side: t.side, open: !!t.open,
-    entryTime: t.entryTime, entry: sig(t.entry), rawEntry: sig(t.rawEntry), stop: sig(t.stop), target: t.target === null ? null : sig(t.target),
+  const o = {
+    strategy: t.strategy, symbol: t.symbol, side: t.side, open: !!t.open, kind: t.kind || "single",
+    entryTime: t.entryTime, entry: sig(t.entry), rawEntry: sig(t.rawEntry), stop: sig(t.stop), target: t.target === null || t.target === undefined ? null : sig(t.target),
     qty: sig(t.qty), notional: round(t.notional), riskUsd: round(t.riskUsd), capped: !!t.capped,
     exitTime: t.exitTime, exit: sig(t.exit), reason: t.reason,
     pnl: round(t.pnl), r: round(t.r, 3), fees: round(t.fees), slippage: round(t.slippage), funding: round(t.funding),
     why: t.why,
   };
+  if (t.fills) {
+    Object.assign(o, {
+      qty0: sig(t.qty0), initialStop: sig(t.initialStop), riskDist: sig(t.riskDist), openedDay: t.openedDay, days: t.days,
+      fills: t.fills.map((f) => ({ time: f.time, qty: sig(f.qty), price: sig(f.price), reason: f.reason, pnl: round(f.pnl) })),
+    });
+  }
+  return o;
 }
+
+// Open positions are stored whole (not rounded): tomorrow's run resumes them from exactly this state.
+const fullCopy = (x) => JSON.parse(JSON.stringify(x));
 
 function slimResults(results) {
   const out = {};
@@ -178,7 +188,7 @@ function slimResults(results) {
     const r = results[s.id];
     out[s.id] = {
       startEquity: round(r.startEquity), endEquity: round(r.endEquity), pnl: round(r.pnl), unrealized: round(r.unrealized),
-      trades: r.trades.map(slimTrade), open: r.open.map(slimTrade), notes: r.notes,
+      trades: r.trades.map(slimTrade), open: r.open.map(fullCopy), notes: r.notes,
     };
   }
   return out;
@@ -189,8 +199,9 @@ function slimResults(results) {
 function summarize(days, startEquity, holdBase, source) {
   const accounts = {};
   for (const s of STRATEGIES) {
-    const curve = days.map((d) => ({ day: d.dayKey, equity: d.results[s.id].endEquity }));
-    const trades = days.flatMap((d) => d.results[s.id].trades);
+    const mine = days.filter((d) => d.results[s.id]); // a robot added later starts its record on the day it joined
+    const curve = mine.map((d) => ({ day: d.dayKey, equity: d.results[s.id].endEquity }));
+    const trades = mine.flatMap((d) => d.results[s.id].trades);
     const stats = accountStats({ trades, curve, startEquity });
     accounts[s.id] = { stats: roundStats(stats), curve: curve.map((p) => ({ day: p.day, equity: round(p.equity) })) };
   }
@@ -229,11 +240,14 @@ async function notifyPhone(title, body) {
 }
 
 function daySummary(dayKey, results, equityAfter) {
-  const total = STRATEGIES.reduce((s, x) => s + results[x.id].pnl, 0);
-  const lines = STRATEGIES.map((s) => {
+  const here = STRATEGIES.filter((s) => results[s.id]);
+  const dayPnl = (r) => r.endEquity - r.startEquity; // cash plus the change in open positions
+  const total = here.reduce((s, x) => s + dayPnl(results[x.id]), 0);
+  const lines = here.map((s) => {
     const r = results[s.id];
     const ret = ((equityAfter[s.id] - ACCOUNT.startEquity) / ACCOUNT.startEquity) * 100;
-    return `${s.name}: ${money(r.pnl)} (${r.trades.length} trade${r.trades.length === 1 ? "" : "s"}) · since start ${pctStr(ret)}`;
+    const runners = r.open?.length ? `, ${r.open.length} held overnight` : "";
+    return `${s.name}: ${money(dayPnl(r))} (${r.trades.length} closed${runners}) · since start ${pctStr(ret)}`;
   });
   return { title: `Day lab ${dayKey}: ${money(total)} across all robots`, body: lines.join("\n") };
 }
@@ -243,21 +257,35 @@ function daySummary(dayKey, results, equityAfter) {
 const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const hhmm = (sec) => new Date(sec * 1000).toISOString().slice(11, 16);
 
+const when = (sec, dayKey) => (dayKeyOf(sec) === dayKey ? hhmm(sec) : `${dayKeyOf(sec).slice(5)} ${hhmm(sec)}`);
+const fillsLine = (t) => t.fills.map((f) => `${f.reason} @ ${sig(f.price)} (${money(f.pnl)})`).join(" · ");
+
 function journalEntry(dayKey, results) {
-  const lines = [`\n## ${dayKey} · ${WEEKDAY[weekdayOf(dayKey)]}`, "", "| Robot | Day P&L | Trades | Account |", "|---|---|---|---|"];
-  for (const s of STRATEGIES) {
+  const here = STRATEGIES.filter((s) => results[s.id]);
+  const lines = [`\n## ${dayKey} · ${WEEKDAY[weekdayOf(dayKey)]}`, "", "| Robot | Day P&L | Closed | Held overnight | Account |", "|---|---|---|---|---|"];
+  for (const s of here) {
     const r = results[s.id];
-    lines.push(`| ${s.name} | ${money(r.pnl)} | ${r.trades.length} | $${r.endEquity.toFixed(2)} |`);
+    lines.push(`| ${s.name} | ${money(r.endEquity - r.startEquity)} | ${r.trades.length} | ${r.open?.length || 0} | $${r.endEquity.toFixed(2)} |`);
   }
-  const all = STRATEGIES.flatMap((s) => results[s.id].trades.map((t) => ({ ...t, robot: s.name }))).sort((a, b) => a.entryTime - b.entryTime);
+  const all = here.flatMap((s) => results[s.id].trades.map((t) => ({ ...t, robot: s.name }))).sort((a, b) => a.entryTime - b.entryTime);
   if (all.length) {
-    lines.push("", "Trades (UTC):");
+    lines.push("", "Closed trades (UTC):");
     for (const t of all) {
-      lines.push(`- ${hhmm(t.entryTime)}→${hhmm(t.exitTime)} · ${t.robot} · ${t.symbol} ${t.side} ${sig(t.entry)} → ${sig(t.exit)} · ${t.reason} · ${money(t.pnl)} (${t.r >= 0 ? "+" : ""}${t.r.toFixed(2)}R)`);
+      const tag = t.kind === "counter" ? " (counter-trade)" : t.kind === "main" ? " (scaled)" : "";
+      lines.push(`- ${when(t.entryTime, dayKey)}→${when(t.exitTime, dayKey)} · ${t.robot}${tag} · ${t.symbol} ${t.side} ${sig(t.entry)} → ${sig(t.exit)} · ${t.reason} · ${money(t.pnl)} (${t.r >= 0 ? "+" : ""}${t.r.toFixed(2)}R)`);
+      if (t.fills?.length > 1) lines.push(`  Exits: ${fillsLine(t)}`);
       lines.push(`  Why: ${t.why}`);
     }
   }
-  const notes = STRATEGIES.flatMap((s) => Object.entries(results[s.id].notes || {}).map(([sym, n]) => `${s.name} ${sym}: ${n}`));
+  const held = here.flatMap((s) => (results[s.id].open || []).map((t) => ({ ...t, robot: s.name })));
+  if (held.length) {
+    lines.push("", "Held overnight:");
+    for (const t of held) {
+      lines.push(`- ${t.robot} · ${t.symbol} ${t.side} since ${t.openedDay} ${hhmm(t.entryTime)} · entry ${sig(t.entry)} · stop now ${sig(t.stop)} · ` +
+        `banked ${money(t.realized)} · open ${money(t.markPnl)} at ${sig(t.lastPrice)}`);
+    }
+  }
+  const notes = here.flatMap((s) => Object.entries(results[s.id].notes || {}).map(([sym, n]) => `${s.name} ${sym}: ${n}`));
   if (notes.length) lines.push("", `No trade: ${notes.join("; ")}.`);
   return lines.join("\n") + "\n";
 }
@@ -296,10 +324,15 @@ async function main() {
     try {
       await source.prepare(addDays(btFrom, -WARMUP_DAYS), btTo);
       const equity = { ...start };
+      let carry = {};
       const days = [];
       for (const dayKey of dayRange(btFrom, btTo)) {
-        const results = simulateDay({ dayKey, data: dayData(source, dayKey), startEquity: equity, final: true });
-        for (const s of STRATEGIES) equity[s.id] = results[s.id].endEquity;
+        const results = simulateDay({ dayKey, data: dayData(source, dayKey), startEquity: equity, carry, final: true });
+        carry = {};
+        for (const s of STRATEGIES) {
+          equity[s.id] = results[s.id].endEquity;
+          carry[s.id] = results[s.id].open;
+        }
         days.push({ dayKey, results });
       }
       const sum = summarize(days, ACCOUNT.startEquity, btcCloseOn(source, addDays(btFrom, -1)), source);
@@ -324,12 +357,14 @@ async function main() {
 
   // 2) Live record: finished days not yet written, in order, never recalculated.
   const recorded = () => Object.keys(state.record).sort();
-  const equityNow = () => {
+  // Each robot's latest recorded day (robots added later haven't got the earliest days).
+  const lastFor = (id) => {
     const days = recorded();
-    if (!days.length) return { ...start };
-    const last = state.record[days[days.length - 1]].results;
-    return Object.fromEntries(STRATEGIES.map((s) => [s.id, last[s.id].endEquity]));
+    for (let i = days.length - 1; i >= 0; i--) if (state.record[days[i]].results[id]) return state.record[days[i]].results[id];
+    return null;
   };
+  const equityNow = () => Object.fromEntries(STRATEGIES.map((s) => [s.id, lastFor(s.id)?.endEquity ?? ACCOUNT.startEquity]));
+  const carryNow = () => Object.fromEntries(STRATEGIES.map((s) => [s.id, lastFor(s.id)?.open ?? []]));
   const todo = yesterday >= EPOCH ? dayRange(EPOCH, yesterday).filter((d) => !state.record[d]) : [];
   if (todo.length) {
     try {
@@ -338,12 +373,12 @@ async function main() {
         const data = dayData(source, dayKey);
         const empty = SYMBOLS.filter((sym) => !data[sym].bars.length);
         if (empty.length) throw new Error(`no candles yet for ${empty.join(", ")} on ${dayKey}; will retry next run`);
-        const results = simulateDay({ dayKey, data, startEquity: equityNow(), final: true });
+        const results = simulateDay({ dayKey, data, startEquity: equityNow(), carry: carryNow(), final: true });
         state.record[dayKey] = { rulesVersion: RULES_VERSION, finalizedAt: new Date(nowSec * 1000).toISOString(), results: slimResults(results) };
         appendFileSync(P("journal.md"), journalEntry(dayKey, state.record[dayKey].results));
         const eq = equityNow();
         state.pending.push({ day: dayKey, ...daySummary(dayKey, state.record[dayKey].results, eq) });
-        log(`- ${new Date(nowSec * 1000).toISOString()} recorded ${dayKey}: ` + STRATEGIES.map((s) => `${s.name} ${money(results[s.id].pnl)}`).join(", "));
+        log(`- ${new Date(nowSec * 1000).toISOString()} recorded ${dayKey}: ` + STRATEGIES.map((s) => `${s.name} ${money(results[s.id].endEquity - results[s.id].startEquity)}`).join(", "));
       }
     } catch (e) {
       health.errors.push(`record: ${String(e.message || e).slice(0, 160)}`);
@@ -357,7 +392,7 @@ async function main() {
     await source.prepare(addDays(today, -WARMUP_DAYS), yesterday);
     const todayBars = {};
     for (const sym of SYMBOLS) todayBars[sym] = await source.today(sym, today);
-    const results = simulateDay({ dayKey: today, data: dayData(source, today, todayBars), startEquity: equityNow(), final: false });
+    const results = simulateDay({ dayKey: today, data: dayData(source, today, todayBars), startEquity: equityNow(), carry: today < EPOCH ? {} : carryNow(), final: false });
     const lastBar = Math.max(0, ...SYMBOLS.map((s) => todayBars[s].at(-1)?.time ?? 0));
     todayBlock = { day: today, preview: today < EPOCH, updatedTo: lastBar ? lastBar + 300 : null, results: slimResults(results) };
   } catch (e) {

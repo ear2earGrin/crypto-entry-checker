@@ -5,7 +5,7 @@ import { Page, PageHeader, Tile } from "../ui/Page.jsx";
 import { ui, T, HEX, CHART_FONT, signColor } from "../ui/theme.js";
 
 /**
- * DAY TRADE — the day-trading lab. Four robots trade BTC/ETH/SOL intraday
+ * DAY TRADE — the day-trading lab. Robots trade BTC/ETH/SOL intraday
  * with virtual money, one of them a random control. The Mac mini's hourly job
  * (scripts/daytrade.mjs) does the trading and writes the snapshot this page
  * reads; trade charts load their 5-minute candles straight from Binance.
@@ -100,9 +100,10 @@ export default function DayTrade() {
 
       <section style={ui.panel}>
         <p style={{ margin: 0, lineHeight: 1.6 }}>
-          Four robots day-trade <b>{data.symbols.join(", ")}</b> with <b>{money(data.account.startEquity, false)} of virtual money each</b>.
-          They risk {data.account.riskPct}% per trade, pay realistic futures fees and slippage, and hold nothing overnight.
-          Every finished day is written to the record once, using rules frozen on {data.rulesFrozen}.
+          {strategies.length} robots day-trade <b>{data.symbols.join(", ")}</b> with <b>{money(data.account.startEquity, false)} of virtual money each</b>.
+          They risk {data.account.riskPct}% per trade and pay realistic futures fees and slippage. Most close everything by the end of the day;
+          {strategies.some((s) => s.managed) ? ` the ${strategies.filter((s) => s.managed).map((s) => s.name).join(" and ")} take profits in thirds and may hold a protected runner for a few days.` : " none hold anything overnight."}
+          {" "}Every finished day is written to the record once, using rules frozen on {data.rulesFrozen}.
         </p>
         <p style={{ ...ui.small, margin: 0 }}>
           <b style={{ color: T.ink }}>How to judge it:</b> most day-trading strategies lose after costs. The <b style={{ color: T.ink }}>Coin Flip</b> robot trades at random with the
@@ -188,19 +189,22 @@ export default function DayTrade() {
         <p style={ui.small}>Every finished UTC day, newest first. Click a day to see each trade and why it was taken; click a trade to see it on the chart.</p>
         {data.journal?.length ? data.journal.map((d) => {
           const isOpen = openDay === d.day || (openDay === null && d === data.journal[0]);
-          const trades = strategies.flatMap((s) => d.results[s.id].trades).sort((a, b) => a.entryTime - b.entryTime);
+          const here = strategies.filter((s) => d.results[s.id]);
+          const dayPnl = (s) => d.results[s.id].endEquity - d.results[s.id].startEquity; // includes open runners' change
+          const trades = here.flatMap((s) => d.results[s.id].trades).sort((a, b) => a.entryTime - b.entryTime);
+          const held = here.flatMap((s) => d.results[s.id].open || []);
           return (
             <div key={d.day} style={{ ...ui.inset, display: "grid", gap: 10 }}>
               <button onClick={() => setOpenDay(isOpen ? "" : d.day)} style={{ all: "unset", cursor: "pointer", display: "flex", flexWrap: "wrap", gap: "6px 16px", alignItems: "baseline" }}>
                 <b style={{ fontFamily: T.display, fontSize: 16 }}>{dayLabel(d.day)}</b>
-                {strategies.map((s) => (
+                {here.map((s) => (
                   <span key={s.id} style={{ fontFamily: T.mono, fontSize: 12 }}>
-                    <span style={{ color: s.color }}>■</span> {s.name.replace(" Bot", "")} <span style={{ color: signColor(d.results[s.id].pnl) }}>{money(d.results[s.id].pnl)}</span>
+                    <span style={{ color: s.color }}>■</span> {s.name.replace(" Bot", "")} <span style={{ color: signColor(dayPnl(s)) }}>{money(dayPnl(s))}</span>
                   </span>
                 ))}
-                <span style={{ ...ui.small, marginLeft: "auto" }}>{trades.length} trades {isOpen ? "▲" : "▼"}</span>
+                <span style={{ ...ui.small, marginLeft: "auto" }}>{trades.length} closed{held.length ? ` · ${held.length} held overnight` : ""} {isOpen ? "▲" : "▼"}</span>
               </button>
-              {isOpen && <TradeList trades={trades} byId={byId} notes={d.results} strategies={strategies} onPick={setChartTrade} picked={chartTrade} />}
+              {isOpen && <TradeList trades={[...trades, ...held]} byId={byId} notes={d.results} strategies={here} onPick={setChartTrade} picked={chartTrade} heldLabel="held overnight" dayKey={d.day} />}
             </div>
           );
         }) : <p style={ui.small}>No finished days in the live record yet.</p>}
@@ -241,7 +245,8 @@ function Header({ loading, onReload, data }) {
       actions={<button style={ui.btn} onClick={onReload} disabled={loading}>{loading ? "Loading…" : "Reload"}</button>}
     >
       <p style={ui.small}>
-        Robots that open and close their trades within the same day. The Mac mini updates this every hour; each day is finalized after 00:00 UTC.
+        Robots that trade intraday with virtual money, a random coin flip to measure them against, and two that test scaling out and two-way trading.
+        The Mac mini updates this every hour; each day is finalized after 00:00 UTC.
         {data ? ` Last update ${ago(data.generatedAt)}.` : ""}
       </p>
     </PageHeader>
@@ -270,12 +275,18 @@ function TodayPanel({ today, strategies, onPick, picked }) {
         strategies={strategies}
         onPick={onPick}
         picked={picked}
+        dayKey={today.day}
       />
     </section>
   );
 }
 
-function TradeList({ trades, byId, notes, strategies, onPick, picked }) {
+const shortDay = (sec) => new Date(sec * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const KIND = { main: "scaled", counter: "counter-trade" };
+
+function TradeList({ trades, byId, notes, strategies, onPick, picked, heldLabel = "open", dayKey }) {
+  const sameDay = (sec) => !dayKey || new Date(sec * 1000).toISOString().slice(0, 10) === dayKey;
+  const stamp = (sec) => (sameDay(sec) ? utc(sec) : `${shortDay(sec)} ${utc(sec)}`);
   const quiet = strategies.flatMap((s) => Object.entries(notes[s.id]?.notes || {}).map(([sym, n]) => ({ robot: s.name, color: s.color, sym, n })));
   return (
     <>
@@ -289,12 +300,22 @@ function TradeList({ trades, byId, notes, strategies, onPick, picked }) {
                 const sel = picked && picked.strategy === t.strategy && picked.symbol === t.symbol && picked.entryTime === t.entryTime;
                 return (
                   <tr key={`${t.strategy}|${t.symbol}|${t.entryTime}`} onClick={() => onPick(t)} style={{ cursor: "pointer", background: sel ? T.flatBg : undefined }} title="Show this trade on the chart">
-                    <td style={ui.td}>{utc(t.entryTime)}–{t.open ? "now" : utc(t.exitTime)}</td>
-                    <td style={{ ...ui.td, fontFamily: T.body }}><span style={{ color: s?.color }}>■</span> {s?.name}</td>
+                    <td style={ui.td}>{stamp(t.entryTime)}–{t.open ? (heldLabel === "open" ? "now" : "") : stamp(t.exitTime)}</td>
+                    <td style={{ ...ui.td, fontFamily: T.body }}>
+                      <span style={{ color: s?.color }}>■</span> {s?.name}
+                      {KIND[t.kind] && <span style={{ ...ui.badge, marginLeft: 6, background: T.flatBg, color: T.muted }}>{KIND[t.kind]}</span>}
+                    </td>
                     <td style={ui.td}>{t.symbol}</td>
                     <td style={{ ...ui.td, color: t.side === "LONG" ? T.up : T.down }}>{t.side === "LONG" ? "Long" : "Short"}</td>
                     <td style={ui.td}>{px(t.entry)} → {px(t.exit)}</td>
-                    <td style={ui.td}>{t.open ? <span style={{ color: T.warn }}>open</span> : t.reason}</td>
+                    <td style={{ ...ui.td, whiteSpace: "normal", minWidth: 150 }}>
+                      {t.open ? <span style={{ color: T.warn }}>{heldLabel}{t.stop ? ` · stop ${px(t.stop)}` : ""}</span> : t.reason}
+                      {t.fills?.length > (t.open ? 0 : 1) && (
+                        <div style={{ fontSize: 11, color: T.muted, marginTop: 2 }}>
+                          {t.fills.filter((f, i) => t.open || i < t.fills.length - 1).map((f) => `${f.reason.replace("took ", "")} ${money(f.pnl)}`).join(" · ")}
+                        </div>
+                      )}
+                    </td>
                     <td style={{ ...ui.td, color: signColor(t.pnl) }}>{money(t.pnl)}</td>
                     <td style={{ ...ui.td, color: signColor(t.r) }}>{rStr(t.r)}</td>
                     <td style={{ ...ui.td, whiteSpace: "normal", fontFamily: T.body, color: T.muted, minWidth: 280, maxWidth: 520 }}>{t.why}</td>
@@ -368,11 +389,13 @@ function TradeChart({ trade, color, onClose, robot }) {
     let chart = null;
     let cancelled = false;
     const dayStart = Math.floor(trade.entryTime / 86400) * 86400;
+    const lastSec = trade.open ? Math.floor(Date.now() / 1000) : trade.exitTime;
+    const dayEnd = Math.max(dayStart + 86400, (Math.floor(lastSec / 86400) + 1) * 86400);
     (async () => {
       try {
-        const bars = await fetchKlinesRange({ asset: trade.symbol, timeframe: "5m", startTime: dayStart * 1000, endTime: (dayStart + 86400) * 1000 - 1 });
+        const bars = await fetchKlinesRange({ asset: trade.symbol, timeframe: "5m", startTime: dayStart * 1000, endTime: dayEnd * 1000 - 1 });
         if (cancelled) return;
-        const day = bars.filter((b) => b.time >= dayStart && b.time < dayStart + 86400);
+        const day = bars.filter((b) => b.time >= dayStart && b.time < dayEnd);
         chart = createChart(node, {
           width: node.clientWidth || 800,
           height: 360,
@@ -392,9 +415,22 @@ function TradeChart({ trade, color, onClose, robot }) {
         const markers = [
           { time: snap(trade.entryTime), position: long ? "belowBar" : "aboveBar", color: color || HEX.accent, shape: long ? "arrowUp" : "arrowDown", text: `${long ? "Buy" : "Short"} ${px(trade.entry)}` },
         ];
-        if (!trade.open) markers.push({ time: snap(trade.exitTime), position: long ? "aboveBar" : "belowBar", color: trade.pnl >= 0 ? HEX.up : HEX.down, shape: "circle", text: `${trade.reason} ${money(trade.pnl)}` });
+        if (trade.fills?.length) {
+          for (const f of trade.fills) {
+            markers.push({ time: snap(f.time), position: long ? "aboveBar" : "belowBar", color: f.pnl >= 0 ? HEX.up : HEX.down, shape: "circle", text: `${f.reason.replace("took ", "")} ${money(f.pnl)}` });
+          }
+        } else if (!trade.open) {
+          markers.push({ time: snap(trade.exitTime), position: long ? "aboveBar" : "belowBar", color: trade.pnl >= 0 ? HEX.up : HEX.down, shape: "circle", text: `${trade.reason} ${money(trade.pnl)}` });
+        }
         series.setMarkers(markers.sort((a, b) => a.time - b.time));
-        series.createPriceLine({ price: trade.stop, color: HEX.down, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "Stop" });
+        const startStop = trade.initialStop ?? trade.stop;
+        series.createPriceLine({ price: startStop, color: HEX.down, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "Stop" });
+        if (trade.initialStop !== undefined && Math.abs(trade.stop - trade.initialStop) > 1e-9) {
+          series.createPriceLine({ price: trade.stop, color: HEX.accent, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: trade.open ? "Stop now" : "Last stop" });
+        }
+        if (trade.kind === "main" && trade.riskDist) {
+          for (const m of [1, 2]) series.createPriceLine({ price: trade.rawEntry + (long ? 1 : -1) * m * trade.riskDist, color: HEX.info, lineWidth: 1, lineStyle: LineStyle.Dotted, axisLabelVisible: false, title: `+${m}R` });
+        }
         if (trade.target) series.createPriceLine({ price: trade.target, color: HEX.info, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "Target" });
         chart.timeScale().fitContent();
         setStatus("ok");
@@ -417,7 +453,7 @@ function TradeChart({ trade, color, onClose, robot }) {
       </div>
       <p style={ui.small}>
         {new Date(trade.entryTime * 1000).toISOString().slice(0, 10)} · in {utc(trade.entryTime)} at {px(trade.entry)} · {trade.open ? "still open" : `out ${utc(trade.exitTime)} at ${px(trade.exit)} (${trade.reason})`} ·
-        stop {px(trade.stop)}{trade.target ? ` · target ${px(trade.target)}` : ""} · size {px(trade.qty)} {trade.symbol} ({money(trade.notional, false)}) · risked {money(trade.riskUsd, false)} ·
+        stop {px(trade.stop)}{trade.target ? ` · target ${px(trade.target)}` : ""} · size {px(trade.qty0 ?? trade.qty)} {trade.symbol} ({money(trade.notional, false)}) · risked {money(trade.riskUsd, false)} ·
         costs {money((trade.fees || 0) + (trade.slippage || 0) + (trade.funding || 0), false)}
       </p>
       <p style={{ margin: 0, fontSize: 13.5 }}>{trade.why}</p>

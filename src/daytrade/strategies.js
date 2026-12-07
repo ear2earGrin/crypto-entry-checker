@@ -5,6 +5,7 @@ import { dayStartSec, weekdayOf, nySessionUtc } from "./time.js";
 import {
   openPosition, exitHit, closePosition, finishPosition, aggregateBars, mulberry32, hashString, fmtPx, hhmm,
 } from "./engine.js";
+import { runManagedDay } from "./managed.js";
 
 /**
  * The four day-trading robots. Each runner handles one coin for one UTC day:
@@ -205,7 +206,7 @@ function runCoinFlip(ctx) {
   return t.open ? { trades: [], open: [t], note: null } : { trades: [t], open: [], note: null };
 }
 
-export const RUNNERS = { vb: runBreakout, orb: runUsOpen, mr: runSnapback, rnd: runCoinFlip };
+export const RUNNERS = { vb: runBreakout, orb: runUsOpen, mr: runSnapback, rnd: runCoinFlip, so: runManagedDay, tw: runManagedDay };
 
 export function runStrategyDay(strategy, ctx) {
   const run = RUNNERS[strategy.id];

@@ -241,7 +241,8 @@ describe("ledger", () => {
     const res = simulateDay({ dayKey: "2026-12-08", data: dataFor("2026-12-08"), startEquity: start, final: true });
     for (const s of STRATEGIES) {
       expect(res[s.id].startEquity).toBe(10000);
-      expect(res[s.id].endEquity).toBeCloseTo(10000 + res[s.id].trades.reduce((x, t) => x + t.pnl, 0), 9);
+      expect(res[s.id].endEquity).toBeCloseTo(10000 + res[s.id].pnl + res[s.id].unrealized, 9);
+      if (!s.managed) expect(res[s.id].pnl).toBeCloseTo(res[s.id].trades.reduce((x, t) => x + t.pnl, 0), 9);
     }
     expect(res.vb.trades).toHaveLength(1);
   });
