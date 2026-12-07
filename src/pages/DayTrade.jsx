@@ -210,6 +210,8 @@ export default function DayTrade() {
         }) : <p style={ui.small}>No finished days in the live record yet.</p>}
       </section>
 
+      {data.research && <ResearchPanel research={data.research} />}
+
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
         {strategies.map((s) => (
           <div key={s.id} style={{ ...ui.panel, borderTop: `3px solid ${s.color}` }}>
@@ -459,6 +461,72 @@ function TradeChart({ trade, color, onClose, robot }) {
       <p style={{ margin: 0, fontSize: 13.5 }}>{trade.why}</p>
       {status !== "ok" && <p style={ui.small}>{status === "loading" ? "Loading 5-minute candles…" : status}</p>}
       <div ref={el} style={{ width: "100%", minWidth: 0 }} />
+    </section>
+  );
+}
+
+function ResearchPanel({ research }) {
+  const periods = research.periods.filter((p) => p.id !== "seen");
+  const seen = research.periods.find((p) => p.id === "seen");
+  const cell = (x) => (
+    <>
+      <span style={{ color: signColor(x.returnPct) }}>{pct(x.returnPct, 1)}</span>
+      <span style={{ color: T.muted }}> · {x.trades} tr · {Number.isFinite(x.avgR) ? `${x.avgR >= 0 ? "+" : "−"}${Math.abs(x.avgR).toFixed(2)}R` : "–"}</span>
+    </>
+  );
+  return (
+    <section style={ui.panel}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+        <h2 style={ui.h2}>Research: can any variant beat costs?</h2>
+        <span style={ui.small}>run {ago(research.generatedAt)}{research.selftest ? " · selftest data" : ""}</span>
+      </div>
+      <p style={ui.small}>
+        Each variant changes one thing, chosen before any results. A variant passes only if it makes money after costs and beats the Coin Flip
+        in <b style={{ color: T.ink }}>two periods neither of us had looked at</b>. Each period starts fresh at $10,000.
+      </p>
+      <div style={ui.tableWrap}>
+        <table style={ui.table}>
+          <thead>
+            <tr>
+              <th style={ui.th}>Robot</th>
+              {periods.map((p) => <th key={p.id} style={ui.th}>{p.name.replace(" (unseen)", "")}<br /><span style={{ textTransform: "none", letterSpacing: 0 }}>{p.from} → {p.to}</span></th>)}
+              {seen && <th style={ui.th}>Already seen<br /><span style={{ textTransform: "none", letterSpacing: 0 }}>{seen.from} → {seen.to}</span></th>}
+              <th style={ui.th}>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            {research.variants.map((v) => {
+              const vd = research.verdicts[v.id];
+              return (
+                <tr key={v.id}>
+                  <td style={{ ...ui.td, fontFamily: T.body, whiteSpace: "normal", minWidth: 200 }} title={v.why}>
+                    <b>{v.name}</b> <span style={{ color: T.muted }}>{v.role === "variant" ? "" : v.role}</span>
+                  </td>
+                  {periods.map((p) => <td key={p.id} style={ui.td}>{cell(research.byPeriod[p.id].results[v.id])}</td>)}
+                  {seen && <td style={ui.td}>{cell(research.byPeriod.seen.results[v.id])}</td>}
+                  <td style={{ ...ui.td, whiteSpace: "normal", minWidth: 220, fontFamily: T.body }}>
+                    {vd.pass === null ? <span style={{ color: T.muted }}>the bar to clear</span>
+                      : vd.pass ? <b style={{ color: T.up }}>Pass: candidate for the live lab</b>
+                      : <span style={{ color: T.muted }}><b style={{ color: T.down }}>Fail</b>: {vd.reasons[0]}{vd.reasons.length > 1 ? ` (+${vd.reasons.length - 1} more)` : ""}</span>}
+                  </td>
+                </tr>
+              );
+            })}
+            <tr>
+              <td style={{ ...ui.td, fontFamily: T.body }}><b>Hold BTC</b> <span style={{ color: T.muted }}>benchmark</span></td>
+              {periods.map((p) => <td key={p.id} style={{ ...ui.td, color: signColor(research.byPeriod[p.id].hold.returnPct) }}>{pct(research.byPeriod[p.id].hold.returnPct, 1)}</td>)}
+              {seen && <td style={{ ...ui.td, color: signColor(research.byPeriod.seen.hold.returnPct) }}>{pct(research.byPeriod.seen.hold.returnPct, 1)}</td>}
+              <td style={ui.td} />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary style={{ ...ui.small, cursor: "pointer" }}>Why each variant exists</summary>
+        <ul style={{ margin: "8px 0 0", paddingLeft: 18, display: "grid", gap: 6, fontSize: 13, lineHeight: 1.5 }}>
+          {research.variants.map((v) => <li key={v.id}><b>{v.name}:</b> <span style={{ color: T.muted }}>{v.why}</span></li>)}
+        </ul>
+      </details>
     </section>
   );
 }

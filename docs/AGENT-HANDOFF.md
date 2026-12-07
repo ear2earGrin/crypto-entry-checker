@@ -43,6 +43,8 @@ src/
                      Runner: scripts/daytrade.mjs (hourly via daytrade-install.mjs).
                      UI: pages/DayTrade.jsx. Design + rule-change policy:
                      docs/DAYTRADE-LAB.md. Finished days are immutable.
+                     Research: scripts/daytrade-research.mjs (predeclared variants,
+                     dev + holdout periods, pass rules — see DAYTRADE-LAB.md).
 docs/
   STRATEGY-SPEC.md   The rules. Single source of truth. Code must match.
   AGENT-HANDOFF.md   This file.

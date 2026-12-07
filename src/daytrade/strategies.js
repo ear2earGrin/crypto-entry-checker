@@ -209,7 +209,8 @@ function runCoinFlip(ctx) {
 export const RUNNERS = { vb: runBreakout, orb: runUsOpen, mr: runSnapback, rnd: runCoinFlip, so: runManagedDay, tw: runManagedDay };
 
 export function runStrategyDay(strategy, ctx) {
-  const run = RUNNERS[strategy.id];
+  // Research variants reuse a robot's runner with different parameters (strategy.runner).
+  const run = RUNNERS[strategy.runner || strategy.id];
   if (!run) throw new Error(`No runner for strategy ${strategy.id}`);
   return run({ ...ctx, strategy: strategy.id, params: strategy.params });
 }

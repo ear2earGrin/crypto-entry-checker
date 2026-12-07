@@ -38,12 +38,16 @@ export function openLeg({ kind, strategy, symbol, side, time, rawEntry, stop, ta
   };
 }
 
-/** Sells (or buys back) `qty` of a leg at `raw`; returns the cash it produced. */
-export function exitPart(leg, { qty, raw, time, reason, acct }) {
+/**
+ * Sells (or buys back) `qty` of a leg at `raw`; returns the cash it produced.
+ * `maker`: a resting limit order — fills at exactly its price, pays the maker
+ * fee and no slippage. Everything else is a market/stop order (taker + slippage).
+ */
+export function exitPart(leg, { qty, raw, time, reason, acct, maker = false }) {
   const q = Math.min(qty, leg.qty);
-  const px = slipPx(raw, leg.side, false, acct.slippagePct);
+  const px = maker ? raw : slipPx(raw, leg.side, false, acct.slippagePct);
   const dir = leg.side === "LONG" ? 1 : -1;
-  const fee = (px * q * acct.feePct) / 100;
+  const fee = (px * q * (maker ? (acct.makerFeePct ?? acct.feePct) : acct.feePct)) / 100;
   const cash = dir * (px - leg.entry) * q - fee;
   leg.realized += cash;
   leg.fees += fee;
@@ -96,18 +100,37 @@ export function runManagedDay(ctx) {
   const closed = new Set();
   const notes = [];
 
-  // Today's breakout plan, identical to the Breakout Bot.
+  // Today's breakout plan, identical to the Breakout Bot, with the research
+  // variants' optional filters: the 20-day trend must agree (trendDays) and/or
+  // yesterday must be the quietest of the last 7 days (nr7, Crabel's NR7).
   let plan = null;
+  const needDays = Math.max(p.smaDays, p.trendDays || 0, p.nr7 ? 7 : 0, p.runnerTrail === "donchian10d" ? 10 : 0);
+  const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
   if (!bars.length) notes.push("no data yet");
-  else if (daily.length < p.smaDays) notes.push("not enough daily history");
+  else if (daily.length < needDays) notes.push("not enough daily history");
   else {
     const prev = daily[daily.length - 1];
     const range = prev.high - prev.low;
     const dayOpen = bars[0].open;
-    const avg = daily.slice(-p.smaDays).reduce((s, c) => s + c.close, 0) / p.smaDays;
-    const side = dayOpen > avg ? "LONG" : dayOpen < avg ? "SHORT" : null;
-    if (!side || !(range > 0)) notes.push("no direction today");
-    else {
+    const avg = mean(daily.slice(-p.smaDays).map((c) => c.close));
+    let side = dayOpen > avg ? "LONG" : dayOpen < avg ? "SHORT" : null;
+    if (side && p.trendDays) {
+      const tAvg = mean(daily.slice(-p.trendDays).map((c) => c.close));
+      if (side === "LONG" ? !(prev.close > tAvg) : !(prev.close < tAvg)) {
+        notes.push(`against the ${p.trendDays}-day trend (average ${fmtPx(tAvg)}): no trade`);
+        side = null;
+      }
+    }
+    if (side && p.nr7) {
+      const ranges = daily.slice(-7).map((c) => c.high - c.low);
+      if (!(ranges[6] <= Math.min(...ranges.slice(0, 6)))) {
+        notes.push("yesterday wasn't the quietest of the last 7 days (no NR7): no trade");
+        side = null;
+      }
+    }
+    if (!side || !(range > 0)) {
+      if (!notes.length) notes.push("no direction today");
+    } else {
       const long = side === "LONG";
       const trigger = long ? dayOpen + p.k * range : dayOpen - p.k * range;
       plan = {
@@ -131,6 +154,19 @@ export function runManagedDay(ctx) {
   const b60 = aggregateBars(all, 3600);
   const a60 = atr(b60, p.trailAtrLen);
   const i60 = new Map(b60.map((b, i) => [b.time, i]));
+
+  // Long-runner variant: runners that already banked +2R trail the 10-day low
+  // of daily closes (the main swing system's exit), updated once a day.
+  if (p.runnerTrail === "donchian10d" && daily.length >= 10) {
+    const closes = daily.slice(-10).map((c) => c.close);
+    const lo = Math.min(...closes);
+    const hi = Math.max(...closes);
+    for (const l of legs) {
+      if (!l.open || l.kind !== "main" || !l.tp2Done) continue;
+      if (l.side === "LONG" && lo > l.stop) l.stop = lo;
+      if (l.side === "SHORT" && hi < l.stop) l.stop = hi;
+    }
+  }
 
   const pendingCounters = [];
   const pendingExits = [];
@@ -196,11 +232,15 @@ export function runManagedDay(ctx) {
         continue;
       }
       if (entryCandle) continue; // no targets inside the candle a stop-entry filled in
-      const reached = (px) => (long ? bar.high >= px : bar.low <= px);
-      const fillAt = (px) => (long ? Math.max(bar.open, px) : Math.min(bar.open, px));
+      // Market targets fill when touched (gap → at the open). Resting limit
+      // targets (makerTargets) need price to trade 1bp through them, to allow
+      // for queue position, and fill at exactly the limit price.
+      const maker = !!p.makerTargets;
+      const reached = (px) => (maker ? (long ? bar.high > px * 1.0001 : bar.low < px * 0.9999) : long ? bar.high >= px : bar.low <= px);
+      const fillAt = (px) => (maker ? px : long ? Math.max(bar.open, px) : Math.min(bar.open, px));
       if (l.kind === "counter") {
         if (l.target !== null && reached(l.target)) {
-          realized += exitPart(l, { qty: l.qty, raw: fillAt(l.target), time: t, reason: "target: back to the average", acct });
+          realized += exitPart(l, { qty: l.qty, raw: fillAt(l.target), time: t, reason: "target: back to the average", acct, maker });
           closed.add(l);
         }
         continue;
@@ -209,12 +249,12 @@ export function runManagedDay(ctx) {
       const tp = (m) => l.rawEntry + dir * m * l.riskDist;
       let newStop = null;
       if (!l.tp1Done && reached(tp(p.tp1R))) {
-        realized += exitPart(l, { qty: l.qty0 * p.partial, raw: fillAt(tp(p.tp1R)), time: t, reason: `took 1/3 at +${p.tp1R}R`, acct });
+        realized += exitPart(l, { qty: l.qty0 * p.partial, raw: fillAt(tp(p.tp1R)), time: t, reason: `took 1/3 at +${p.tp1R}R`, acct, maker });
         l.tp1Done = true;
         newStop = l.entry * (1 + (dir * COSTS(acct)) / 100); // breakeven, costs included
       }
       if (l.tp1Done && !l.tp2Done && reached(tp(p.tp2R))) {
-        realized += exitPart(l, { qty: l.qty0 * p.partial, raw: fillAt(tp(p.tp2R)), time: t, reason: `took 1/3 at +${p.tp2R}R`, acct });
+        realized += exitPart(l, { qty: l.qty0 * p.partial, raw: fillAt(tp(p.tp2R)), time: t, reason: `took 1/3 at +${p.tp2R}R`, acct, maker });
         l.tp2Done = true;
         l.best = tp(p.tp2R);
         newStop = tp(p.tp1R);
@@ -228,7 +268,7 @@ export function runManagedDay(ctx) {
     }
 
     const end = t + 300;
-    if (end % 3600 === 0) {
+    if (p.runnerTrail !== "donchian10d" && end % 3600 === 0) {
       const j = i60.get(end - 3600);
       if (j !== undefined && a60[j] !== null) {
         for (const l of legs) {

@@ -23,7 +23,8 @@ export const ACCOUNT = {
   startEquity: 10_000,
   riskPct: 0.5,          // risk per trade, % of the account at the start of the day
   maxNotionalX: 2,       // a single position never exceeds 2× the account
-  feePct: 0.05,          // per side: Binance USD-M futures taker fee
+  feePct: 0.05,          // per side: Binance USD-M futures taker fee (market and stop orders)
+  makerFeePct: 0.02,     // per side: resting limit orders (only robots that use limit take-profits)
   slippagePct: 0.03,     // per side, on every fill (conservative for BTC/ETH/SOL)
   fundingPct: 0.01,      // per funding time crossed (00/08/16 UTC), charged either way
   // Skip trades whose stop is so close that round-trip costs (2 × (fee + slippage)

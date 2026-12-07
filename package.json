@@ -23,6 +23,7 @@
     "scout:install": "node scripts/scout-install.mjs",
     "daytrade": "node scripts/daytrade.mjs",
     "daytrade:selftest": "node scripts/daytrade.mjs --selftest",
+    "daytrade:research": "node scripts/daytrade-research.mjs",
     "daytrade:install": "node scripts/daytrade-install.mjs",
     "daytrade:uninstall": "node scripts/daytrade-install.mjs --uninstall",
     "scout:uninstall": "node scripts/scout-install.mjs --uninstall",

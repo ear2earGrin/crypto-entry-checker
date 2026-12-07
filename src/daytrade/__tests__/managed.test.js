@@ -179,3 +179,58 @@ describe("ledger with carried positions", () => {
     expect(JSON.stringify(r.open)).toBe(snapshot);
   });
 });
+
+describe("research variants", () => {
+  const variant = (params) => ({ ...so, id: "so", params: { ...so.params, ...params } });
+
+  it("limit take-profits fill at exactly the target, pay the maker fee and no slippage", () => {
+    const r = base(variant({ makerTargets: true }), "2026-12-08", winner, { acct: ACCOUNT });
+    const leg = r.open[0];
+    expect(leg.fills[0].price).toBeCloseTo(leg.rawEntry + leg.riskDist, 9); // no slippage
+    const takerLeg = base(so, "2026-12-08", winner, { acct: ACCOUNT }).open[0];
+    expect(leg.fees).toBeLessThan(takerLeg.fees);
+    const makerFee = leg.fills[0].price * leg.fills[0].qty * 0.0002;
+    expect(leg.fees).toBeCloseTo(leg.entry * leg.qty0 * 0.0005 + makerFee + leg.fills[1].price * leg.fills[1].qty * 0.0002, 9);
+  });
+
+  it("a limit target only counts once price trades through it", () => {
+    // Reaches +1R (105) to the cent and stops there: a market target fills, a resting limit doesn't.
+    const touch = (i) => (i === 0 ? 101 : i < 72 ? 101.2 : i < 99 ? ramp(i) : 104.99);
+    const limit = base(variant({ makerTargets: true }), "2026-12-08", touch);
+    const market = base(so, "2026-12-08", touch);
+    expect(market.trades[0]?.fills?.length ?? market.open[0].fills.length).toBeGreaterThan(0);
+    const leg = limit.trades[0] || limit.open[0];
+    expect(leg.fills.filter((f) => f.reason.startsWith("took"))).toHaveLength(0);
+  });
+
+  it("the 20-day trend filter skips breakouts against the trend", () => {
+    // 5-day filter says long (open 101 > 100), but yesterday's close sits below a 20-day average of ~110.
+    const hist = [...daily(15, 120, 122, 118), ...daily(5, 100, 102, 98)];
+    const r = base(variant({ trendDays: 20 }), "2026-12-08", winner, { daily: hist });
+    expect(r.trades).toHaveLength(0);
+    expect(r.open).toHaveLength(0);
+    expect(r.note).toMatch(/against the 20-day trend/);
+    expect(base(so, "2026-12-08", winner, { daily: hist }).open).toHaveLength(1);
+  });
+
+  it("the NR7 filter trades only after the quietest day of the last 7", () => {
+    const wide = [...daily(6, 100, 103, 97), ...daily(1, 100, 104, 96)]; // yesterday's range 8 is the widest
+    const quiet = [...daily(6, 100, 103, 97), ...daily(1, 100, 102, 98)]; // yesterday range 4 = narrowest
+    expect(base(variant({ nr7: true }), "2026-12-08", winner, { daily: wide }).note).toMatch(/NR7/);
+    expect(base(variant({ nr7: true }), "2026-12-08", winner, { daily: quiet }).open).toHaveLength(1);
+  });
+
+  it("the long runner trails the 10-day low of daily closes instead of the hourly ATR", () => {
+    const v = variant({ runnerTrail: "donchian10d", maxHoldDays: 30 });
+    const hist = [...daily(5, 95, 97, 93), ...daily(5, 100, 102, 98)]; // 10 days; the 5-day filter still says long
+    const r1 = base(v, "2026-12-08", winner, { daily: hist });
+    const leg = r1.open[0];
+    expect(leg.stop).toBeCloseTo(105, 9); // +1R; no hourly trailing on day 1
+    // Day 2: the last 10 daily closes are all ≥ 106, so the stop rises to 106 at the open.
+    const day2 = runStrategyDay(v, {
+      symbol: "BTC", dayKey: "2026-12-09", bars: dayBars("2026-12-09", () => 108), prevBars: dayBars("2026-12-08", winner),
+      daily: daily(10, 106, 109, 105), final: true, equity: 10000, acct: NO_COSTS, carry: r1.open,
+    });
+    expect(day2.open[0].stop).toBeCloseTo(106, 9);
+  });
+});

@@ -98,3 +98,36 @@ fitting. Judge after at least 3 months.
 
 The Mac publishes `latest.json` to the public `daytrade-data` branch:
 `git fetch origin daytrade-data && git show origin/daytrade-data:latest.json`.
+
+## Research: can any variant make money? (`scripts/daytrade-research.mjs`)
+
+Added 2026-12-07 after the first 6-month backtest showed every robot losing
+after costs (gross edges of +0.02 to +0.06R per trade against 0.1–0.17R of
+costs per trade). Two things must change together: more gross edge per trade
+and lower costs. The research run tests five variants of the Scale-Out Bot,
+each changing one thing for a reason from outside evidence or cost arithmetic,
+written down before any results:
+
+| Variant | Change | Reason |
+|---|---|---|
+| Scale-Out + 20-day trend | trade only with the 20-day trend | crypto time-series momentum is strongest at 1–4 weeks |
+| Scale-Out + NR7 | trade only after the quietest day of the last 7 | Crabel: compression precedes expansion; far fewer trades |
+| Scale-Out + limit take-profits | +1R/+2R thirds as resting limit orders (0.02% fee, no slippage, must trade 1bp through) | cost arithmetic |
+| Scale-Out + 30-day runner | runner trails the 10-day low of daily closes, held up to 30 days | trend-following evidence is multi-week; costs shrink relative to the move |
+| Trend + limit targets + 30-day runner | the three above that keep the trade count | combination |
+
+Periods (each starts fresh at $10,000): development 2023-01-01 → 2025-06-30 and
+holdout 2025-07-01 → 2026-06-10, both unseen when the variants were chosen;
+plus the already-seen lab backtest window, reported but never used to decide.
+
+Pass rules (predeclared): ≥ 100 trades in development; profitable after costs
+in development AND holdout; beats the Coin Flip in both; at least 0.05R per
+trade better than the Coin Flip in development. Only variants that pass join
+the live lab, as new robots under a new RULES_VERSION. Do not adjust a variant
+after seeing these results and re-run: that turns the holdout into training
+data. If nothing passes, the honest conclusion is that none of these
+day-trading ideas has an edge after costs.
+
+Run: `node scripts/daytrade-research.mjs` (first run downloads ~4 years of
+5-minute candles, ~110 MB, a few minutes), then `node scripts/daytrade.mjs`
+to put the results on the DAY TRADE tab and publish them.

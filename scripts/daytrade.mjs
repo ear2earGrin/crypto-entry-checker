@@ -418,6 +418,7 @@ async function main() {
     today: todayBlock,
     journal: liveDays.slice(-JOURNAL_DAYS).reverse().map((d) => ({ day: d.dayKey, results: d.results })),
     backtest: backtest ? { from: backtest.from, to: backtest.to, days: backtest.days, computedAt: backtest.computedAt, accounts: backtest.accounts, hold: backtest.hold } : null,
+    research: readJson(P("research.json")), // written by scripts/daytrade-research.mjs, if it has been run
     health: { ok: health.errors.length === 0, errors: health.errors },
     publish: state.publish || null,
   };
