@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: '/log', label: 'TRADE LOG' },
   { to: '/paper', label: 'PAPER' },
   { to: '/scout', label: 'SCOUT' },
+  { to: '/daytrade', label: 'DAY TRADE' },
 ];
 
 export default function Nav() {

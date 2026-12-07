@@ -21,6 +21,10 @@
     "scout": "node scripts/scout.mjs",
     "scout:selftest": "node scripts/scout.mjs --selftest",
     "scout:install": "node scripts/scout-install.mjs",
+    "daytrade": "node scripts/daytrade.mjs",
+    "daytrade:selftest": "node scripts/daytrade.mjs --selftest",
+    "daytrade:install": "node scripts/daytrade-install.mjs",
+    "daytrade:uninstall": "node scripts/daytrade-install.mjs --uninstall",
     "scout:uninstall": "node scripts/scout-install.mjs --uninstall",
     "dashboard:install": "node scripts/dashboard-install.mjs",
     "dashboard:uninstall": "node scripts/dashboard-install.mjs --uninstall"

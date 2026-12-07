@@ -32,3 +32,6 @@ data/paper/
 
 # Narrative Scout state, snapshots and API keys (local artifacts)
 data/scout/
+
+# Day-trading lab state, candle cache and snapshots (local artifacts)
+data/daytrade/

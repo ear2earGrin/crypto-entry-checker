@@ -37,6 +37,12 @@ src/
                      Runner: scripts/scout.mjs (hourly via scripts/scout-install.mjs).
                      UI: pages/Scout.jsx reads data/scout/latest.json via a Vite
                      dev middleware. Plan + status: docs/NARRATIVE-SCOUT-PLAN.md.
+  daytrade/          Day-trading lab (separate from v2.0): config.js (robots, costs,
+                     RULES_VERSION, EPOCH), engine.js (fills/costs), strategies.js
+                     (Breakout, US Open, Snapback, Coin Flip control), ledger.js.
+                     Runner: scripts/daytrade.mjs (hourly via daytrade-install.mjs).
+                     UI: pages/DayTrade.jsx. Design + rule-change policy:
+                     docs/DAYTRADE-LAB.md. Finished days are immutable.
 docs/
   STRATEGY-SPEC.md   The rules. Single source of truth. Code must match.
   AGENT-HANDOFF.md   This file.

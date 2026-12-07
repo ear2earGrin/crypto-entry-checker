@@ -2,23 +2,28 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFile } from "node:fs/promises";
 
-// Serves the Mac mini scout job's snapshot (data/scout/latest.json) to the
-// SCOUT tab. Dev server only: static deploys (pm-brief) have no scout data.
-function scoutData() {
+// Serves the Mac mini jobs' snapshots to their tabs: data/scout/latest.json
+// (SCOUT) and data/daytrade/latest.json (DAY TRADE). Dev server only: static
+// deploys (pm-brief) read the copies published to the scout-data and
+// daytrade-data branches instead.
+function localSnapshots() {
+  const routes = { "/scout-data/latest.json": "./data/scout/latest.json", "/daytrade-data/latest.json": "./data/daytrade/latest.json" };
   return {
-    name: "scout-data",
+    name: "local-snapshots",
     configureServer(server) {
-      server.middlewares.use("/scout-data/latest.json", async (_req, res) => {
-        try {
-          const body = await readFile(new URL("./data/scout/latest.json", import.meta.url));
-          res.setHeader("Content-Type", "application/json");
-          res.setHeader("Cache-Control", "no-store");
-          res.end(body);
-        } catch {
-          res.statusCode = 404;
-          res.end('{"error":"no scout data yet"}');
-        }
-      });
+      for (const [route, file] of Object.entries(routes)) {
+        server.middlewares.use(route, async (_req, res) => {
+          try {
+            const body = await readFile(new URL(file, import.meta.url));
+            res.setHeader("Content-Type", "application/json");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(body);
+          } catch {
+            res.statusCode = 404;
+            res.end('{"error":"no data yet"}');
+          }
+        });
+      }
     },
   };
 }
@@ -27,7 +32,7 @@ export default defineConfig(({ command }) => ({
   // Relative base so the built bundle works under ANY subpath (e.g. pm-brief.com/trading/).
   // Dev keeps '/' — the dev server needs an absolute base.
   base: command === "build" ? "./" : "/",
-  plugins: [react(), scoutData()],
+  plugins: [react(), localSnapshots()],
   server: {
     proxy: {
       // Binance spot (already working for you, but keep consistent)

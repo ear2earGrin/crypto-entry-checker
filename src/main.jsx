@@ -11,6 +11,7 @@ import TradeLog from './pages/TradeLog.jsx'
 import PaperTrack from './pages/PaperTrack.jsx'
 import Scout from './pages/Scout.jsx'
 import Levels from './pages/Levels.jsx'
+import DayTrade from './pages/DayTrade.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -24,6 +25,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/log" element={<TradeLog />} />
         <Route path="/paper" element={<PaperTrack />} />
         <Route path="/scout" element={<Scout />} />
+        <Route path="/daytrade" element={<DayTrade />} />
       </Routes>
     </HashRouter>
   </StrictMode>,
